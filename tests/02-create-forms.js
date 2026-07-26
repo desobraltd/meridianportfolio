@@ -1,5 +1,6 @@
 const H = require('./harness');
 const R = H.loadApp(`S,N,LEVEL,MODULES,PORTFOLIOS,ORG,vNewNode,blankNode,openCreate,createBody,CREATE, validateNode,createNode,vModule,vRecord,vRef,vPortfolios,vDash,ndPath,ndDerived,ndChecklist`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
 const g=(n,fn)=>{ try{ const h=fn(); t(n,typeof h==='string'&&h.length>100); }catch(e){F++;console.log('  FAIL',n,'—',e.message);} };

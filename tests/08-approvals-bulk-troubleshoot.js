@@ -1,16 +1,17 @@
 const H = require('./harness');
-const R = H.loadApp(`S,SESSION,N,APPROVALS,APPROVAL_LEVEL,APPROVAL_TYPE,TENANTS,USERS,CHANGES,GATES, vApprovals,bulkBar,troubleshootBar,troubleshootBody,approvalStrip,listTable,vRecord,vPlatform,render, requiredLevel,canApproveAt,myApprovals,pendingApprovals,decideApproval,createApproval,blockedByOwnRequest, bulkApply,BULK,startTroubleshoot,endTroubleshoot,troubleshoot,readOnlyNow,validateTroubleshoot, actingRole,activeTenant,canEdit,currentUser,can,openTroubleshoot`);
+const R = H.loadApp(`AUTH,S,SESSION,N,APPROVALS,APPROVAL_LEVEL,APPROVAL_TYPE,TENANTS,USERS,CHANGES,GATES, vApprovals,bulkBar,troubleshootBar,troubleshootBody,approvalStrip,listTable,vRecord,vPlatform,render, requiredLevel,canApproveAt,myApprovals,pendingApprovals,decideApproval,createApproval,blockedByOwnRequest, bulkApply,BULK,startTroubleshoot,endTroubleshoot,troubleshoot,readOnlyNow,validateTroubleshoot, actingRole,activeTenant,canEdit,currentUser,can,openTroubleshoot`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
 const g=(n,fn)=>{ try{ const h=fn(); t(n,typeof h==='string'&&h.length>150); }catch(e){F++;console.log('  FAIL',n,'—',e.message);} };
-const as=u=>{ R.SESSION.user=u; R.SESSION.impersonating=null; };
+const as=u=>{ R.SESSION.user=u; R.SESSION.impersonating=null; R.AUTH.signedIn=true; };
 as('u1'); R.SESSION.tenantOverride='T1';
 
 console.log('--- approvals ---');
 g('page renders', R.vApprovals);
 ['mine','pending','raised','done'].forEach(k=>{ R.S.appr=k; g('  tab '+k, R.vApprovals); });
 R.S.appr='mine';
-t('six approval types', Object.keys(R.APPROVAL_TYPE).length===6);
+t('seven approval types', Object.keys(R.APPROVAL_TYPE).length===7);
 t('three levels', Object.keys(R.APPROVAL_LEVEL).length===3);
 t('page explains how the level is decided', R.vApprovals().includes('How the level is decided'));
 console.log('--- level scales with size ---');

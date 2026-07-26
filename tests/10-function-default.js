@@ -1,8 +1,9 @@
 const H = require('./harness');
-const R = H.loadApp(`S,SESSION,N,ORG,PEOPLE,USERS,render,applyFunctionDefault,myFunction,matchesFunction, vDash,vModule,renderFilters,nodesOfType,activeTenant,currentUser,functionOf`);
+const R = H.loadApp(`AUTH,S,SESSION,N,ORG,PEOPLE,USERS,render,applyFunctionDefault,myFunction,matchesFunction, vDash,vModule,renderFilters,nodesOfType,activeTenant,currentUser,functionOf`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
-const as=u=>{ R.SESSION.user=u; R.SESSION.impersonating=null; R.S.fnDefaultFor=null; };
+const as=u=>{ R.SESSION.user=u; R.SESSION.impersonating=null; R.AUTH.signedIn=true; R.S.fnDefaultFor=null; };
 
 console.log('--- the default follows the account ---');
 as('u7'); R.render();                     // Maya, Customer

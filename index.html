@@ -298,6 +298,80 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--focus);b
 .toast.on{transform:translateX(-50%) translateY(0)}
 
 
+.nochrome .rail,.nochrome .topbar,.nochrome #idwrap,.nochrome .fbar{display:none!important}
+/* The shell is a two-column grid. Hiding the rail takes it out of the grid,
+   which drops the main content into the 222px column instead of widening it —
+   so the columns have to be collapsed, not just the rail hidden. */
+.nochrome .shell{display:block}
+.nochrome .main{margin:0;padding:0;max-width:none}
+.nochrome #view{padding:0;max-width:none}
+.signin{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--surface)}
+@media (max-width:920px){ .signin{grid-template-columns:minmax(0,1fr)} .signin .aside{display:none} }
+
+.signin .aside{background:var(--rail);color:var(--rail-text);padding:52px 56px;
+  display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.signin .aside .brandmark{border-bottom-color:rgba(255,255,255,.14)}
+.signin .aside .brandmark b{color:#fff}
+.signin .aside .brandmark span{color:rgba(255,255,255,.5)}
+.signin .pitch{max-width:34ch}
+.signin .pitch h2{font-size:27px;line-height:1.22;letter-spacing:-.025em;color:#fff;margin:0 0 14px;font-weight:500}
+.signin .pitch p{font-size:14px;line-height:1.62;color:rgba(255,255,255,.66);margin:0}
+.signin .aside dl{display:flex;gap:34px;margin:0;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+.signin .aside dt{font-family:var(--cond);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin:0 0 4px}
+.signin .aside dd{font-family:var(--mono);font-size:19px;font-weight:600;color:#fff;margin:0}
+
+.signin .panel-r{display:flex;align-items:center;justify-content:center;padding:52px 40px;min-width:0}
+.signin .card{width:100%;max-width:376px}
+.signin .card > .brandmark{display:none}
+@media (max-width:920px){ .signin .card > .brandmark{display:flex} }
+.signin h1{font-size:25px;margin:0 0 6px;letter-spacing:-.02em}
+.signin .sub{margin-bottom:24px;font-size:13.5px}
+.signin .f label{margin-bottom:6px}
+.signin input[type=email],.signin input[type=password]{padding:10px 12px;font-size:14px}
+.brandmark{display:flex;align-items:baseline;gap:10px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+.brandmark b{font-size:18px;font-weight:600;letter-spacing:-.025em}
+.brandmark span{font-family:var(--cond);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.signin-err{background:var(--red-bg);border-left:3px solid var(--red);color:#7A2620;
+  padding:10px 13px;border-radius:0 5px 5px 0;font-size:13px;margin-bottom:16px}
+.signin-note{margin-top:22px;padding-top:17px;border-top:1px solid var(--line-soft);
+  font-size:11.5px;line-height:1.6;color:var(--muted)}
+.signin .inl{align-items:center;gap:8px;font-size:13px}
+.signin-accounts{margin-top:14px;font-size:12.5px}
+.signin-accounts summary{cursor:pointer;color:var(--ink-2);font-weight:500}
+.signin-accounts table{margin-top:6px}
+.signin-accounts td,.signin-accounts th{padding:5px 7px!important;font-size:11.5px}
+.lockwrap{display:flex;gap:16px;align-items:flex-start;background:var(--grey-bg);
+  border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:18px 0}
+.lockmark{font-size:22px;line-height:1;opacity:.55}
+tr.locked td{background:#FAFAFA;color:var(--muted)}
+tr.locked .lnk{color:var(--ink-2)}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:16px}
+.tplcard h2{font-size:15px}
+.tplbar{position:relative;height:26px;margin-top:13px;background:var(--line-soft);border-radius:4px}
+.tplbar i{position:absolute;top:8px;width:8px;height:8px;background:var(--surface);border:1.5px solid var(--ink-2);
+  transform:rotate(45deg) translateX(-4px)}
+.tplspark{display:flex;align-items:flex-end;gap:2px;height:34px;margin-top:13px}
+.tplspark i{flex:1;background:var(--ink-2);border-radius:1.5px 1.5px 0 0;min-height:3px;opacity:.75}
+.teampick{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.tprow{display:flex;gap:9px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.tprow:last-child{border-bottom:0}
+.tprow.on{background:#F2F4F6}
+.tpwho{display:flex;gap:8px;align-items:flex-start;flex:1;min-width:180px;margin:0;cursor:pointer;
+  text-transform:none;letter-spacing:0;font-weight:400}
+.tpwho input{width:auto;margin-top:2px;flex:none}
+.tpwho b{display:block;font-size:13px;font-weight:500;color:var(--ink)}
+.tpwho em{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:1px}
+.tprole{width:150px;font-size:12px;padding:4px 7px}
+.tpalloc{width:62px;font-size:12px;padding:4px 7px}
+.plangrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:14px;margin-top:16px}
+.plan.retired{opacity:.55}
+.planprice{font-family:var(--mono);font-size:27px;font-weight:600;margin-top:9px;letter-spacing:-.02em}
+.planprice span{font-family:var(--cond);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-left:7px;font-weight:500}
+.planfeat{list-style:none;margin:13px 0 0;padding:0;font-size:12.5px}
+.planfeat li{padding:4px 0 4px 17px;position:relative;color:var(--ink-2)}
+.planfeat li:before{content:'✓';position:absolute;left:0;color:var(--green);font-size:11px}
 .setup{list-style:none;margin:14px 0 0;padding:0}
 .setup li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line-soft)}
 .setup li .n{font-family:var(--mono);font-size:12px;width:22px;height:22px;flex:none;border-radius:50%;
@@ -407,6 +481,24 @@ dl.dv dd{margin:0;font-family:var(--mono);font-size:13px;font-weight:500;text-al
   .fbar{padding:9px 14px}
   .fbar input[type=search]{width:100%}
 }
+.pr-sheet.onscreen .pr-masthead{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:2px solid var(--ink);padding-bottom:7px}
+.pr-sheet.onscreen .pr-masthead b{font-size:14px;font-weight:600}
+.pr-sheet.onscreen .pr-masthead span{font-family:var(--cond);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-left:10px}
+.pr-sheet.onscreen .pr-period{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.pr-sheet.onscreen .pr-verdictband{display:flex;border:1px solid var(--line);border-top:0;margin-bottom:18px}
+.pr-sheet.onscreen .pr-verdictband .vscore{font-family:var(--mono);font-size:34px;font-weight:600;
+  padding:11px 16px;border-right:1px solid var(--line);min-width:86px;text-align:center;line-height:1.1}
+.pr-sheet.onscreen .pr-verdictband .vband,.pr-sheet.onscreen .pr-verdictband .vrag{
+  padding:11px 16px;border-right:1px solid var(--line-soft);flex:1}
+.pr-sheet.onscreen .pr-verdictband > div:last-child{border-right:0}
+.pr-sheet.onscreen .pr-verdictband b{display:block;font-size:14px;text-transform:capitalize}
+.pr-sheet.onscreen .pr-verdictband span{display:block;font-family:var(--cond);font-size:9px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.pr-sheet.onscreen .pr-verdictband.v-a .vscore{background:var(--green-bg)}
+.pr-sheet.onscreen .pr-verdictband.v-b .vscore{background:var(--amber-bg)}
+.pr-sheet.onscreen .pr-verdictband.v-c .vscore,.pr-sheet.onscreen .pr-verdictband.v-d .vscore{background:var(--red-bg)}
 #printroot{display:none}
 @page{size:A4 portrait;margin:14mm 13mm}
 @media print{
@@ -443,7 +535,27 @@ dl.dv dd{margin:0;font-family:var(--mono);font-size:13px;font-weight:500;text-al
   .pr-narr p{margin:0 0 5pt}
   .pr-ask{margin:0;padding-left:12pt;font-size:9pt}
   .pr-ask li{margin-bottom:3pt}
-  .pr-foot{margin-top:14pt;padding-top:5pt;border-top:.5pt solid #999;font-size:7.5pt;color:#555}
+.pr-foot{margin-top:14pt;padding-top:5pt;border-top:.5pt solid #999;font-size:7.5pt;color:#555;line-height:1.5}
+  .pr-masthead{display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2.5pt solid #000;padding-bottom:5pt;margin-bottom:0}
+  .pr-masthead b{font-size:11pt;letter-spacing:-.01em}
+  .pr-masthead span{font-family:var(--cond);font-size:8pt;letter-spacing:.14em;text-transform:uppercase;
+    color:#444;margin-left:9pt}
+  .pr-period{font-family:var(--mono);font-size:8.5pt;color:#444}
+  .pr-verdictband{display:flex;align-items:stretch;gap:0;border:1pt solid #000;border-top:0;margin-bottom:12pt}
+  .pr-verdictband .vscore{font-family:var(--mono);font-size:30pt;font-weight:600;line-height:1;
+    padding:8pt 12pt;border-right:1pt solid #000;min-width:62pt;text-align:center}
+  .pr-verdictband .vband,.pr-verdictband .vrag{padding:8pt 12pt;border-right:.5pt solid #999;flex:1}
+  .pr-verdictband > div:last-child{border-right:0}
+  .pr-verdictband b{display:block;font-size:11pt;text-transform:capitalize}
+  .pr-verdictband span{display:block;font-family:var(--cond);font-size:7pt;letter-spacing:.12em;
+    text-transform:uppercase;color:#555;margin-top:2pt}
+  .pr-verdictband.v-a .vscore{background:#EAF2ED}
+  .pr-verdictband.v-b .vscore{background:#FAF3E4}
+  .pr-verdictband.v-c .vscore,.pr-verdictband.v-d .vscore{background:#F8EBEA}
+  .pr-sheet.onscreen .pr-verdictband{border-color:var(--line)}
+  .pr-sheet.onscreen .pr-verdictband .vscore{border-right-color:var(--line)}
+  .pr-sheet.onscreen .pr-masthead{border-bottom-color:var(--ink)}
   .rag,.pill,.chip{border:.5pt solid #999!important;background:#fff!important;color:#000!important}
   .rail,.topbar,.fbar,.tabs,.noprint{display:none!important}
   .shell{grid-template-columns:1fr}
@@ -1968,6 +2080,7 @@ var APPROVAL_TYPE = {
   budget:    {label:'Budget envelope',  note:'Setting or moving a top-down envelope'},
   budgetline:{label:'Budget line',      note:'A forecast or actual entered against a period'},
   plan:      {label:'Portfolio plan',   note:'The annual plan for a whole portfolio'},
+  access:    {label:'Access request',   note:'Someone outside the function asking to read a record'},
 };
 
 /* The level is derived from the request. Thresholds are tenant settings so a
@@ -1977,6 +2090,7 @@ function requiredLevel(type, ref, amount, days){
   const big = (t.settings.approveBoard || 1000);      // £k
   const mid = (t.settings.approvePortfolio || 250);   // £k
   const e = N[ref];
+  if(type === 'access') return 'portfolio';
   if(type === 'plan') return 'board';
   if(type === 'budget') return (+amount || 0) >= big ? 'board' : 'portfolio';
   if(type === 'budgetline') return (+amount || 0) >= mid ? 'portfolio' : 'lead';
@@ -2073,6 +2187,7 @@ function decideApproval(id, state, note){
    the thing it was approving. */
 function applyApproval(a){
   if(a.state !== 'approved') return;
+  if(a.type === 'access'){ grantFromApproval(a); return; }
   if(a.type === 'record' && N[a.node]) N[a.node].lifecycle = 'approved';
   if(a.type === 'gate'){
     const g = GATES.find(x => x.id === a.ref);
@@ -2429,6 +2544,531 @@ function testConnector(d){
 }
 
 /* =============================================================================
+   Authentication.
+
+   There is no server, so this is not real authentication and the code says so
+   rather than pretending. What it does model faithfully is the shape: you are
+   signed out until you sign in, an account can be locked out, and signing out
+   clears the session rather than just hiding the chrome.
+   ============================================================================= */
+
+var DEMO_PASSWORD = 'meridian';          // every seeded account, deliberately obvious
+let AUTH = {signedIn:false, attempts:{}, lastError:null, remember:false};
+
+function findAccount(email){
+  const k = Object.keys(USERS).find(k => USERS[k].email.toLowerCase() === String(email || '').trim().toLowerCase());
+  return k ? {id:k, user:USERS[k]} : null;
+}
+function signIn(email, password){
+  const found = findAccount(email);
+  const key = String(email || '').trim().toLowerCase();
+  const tries = AUTH.attempts[key] || 0;
+  if(tries >= 5) return {ok:false, why:'Too many attempts. This account is locked for now.'};
+  if(!found || password !== DEMO_PASSWORD){
+    AUTH.attempts[key] = tries + 1;
+    const left = 5 - AUTH.attempts[key];
+    return {ok:false, why:'We do not recognise that email and password together.'
+      + (left <= 2 && left > 0 ? ' ' + left + ' attempt' + (left === 1 ? '' : 's') + ' left.' : '')};
+  }
+  if(!found.user.active) return {ok:false, why:'That account has been deactivated. Ask an administrator.'};
+  if(found.user.tenant && TENANTS[found.user.tenant] && !TENANTS[found.user.tenant].active)
+    return {ok:false, why:'That tenant is suspended. Ask your administrator.'};
+  AUTH.attempts[key] = 0;
+  AUTH.signedIn = true;
+  AUTH.lastError = null;
+  SESSION.user = found.id;
+  SESSION.impersonating = null;
+  SESSION.tenantOverride = found.user.tenant || 'T1';
+  found.user.last = TODAY;
+  logAudit('Signed in', found.user.name);
+  return {ok:true, id:found.id};
+}
+function signOut(){
+  const who = currentUser().name;
+  if(typeof TROUBLESHOOT !== 'undefined' && TROUBLESHOOT) endTroubleshoot();
+  SESSION.impersonating = null;
+  AUTH.signedIn = false;
+  logAudit('Signed out', who);
+  return who;
+}
+var isSignedIn = () => AUTH.signedIn;
+
+/* =============================================================================
+   Function-scoped access.
+
+   A tenant user works inside the business function they belong to. Everything
+   else in the tenant is visible as a line — its name, its function, who owns
+   it — but not readable, and they can ask for it.
+
+   Showing that something exists is deliberate. Hiding it entirely produces
+   duplicated work and the sense that the tool is keeping secrets; showing the
+   line and nothing else tells someone exactly who to ask.
+   ============================================================================= */
+
+let GRANTS = [];   // {node, person, by, at}
+var hasGrant = (id, person) => GRANTS.some(g => g.node === id && g.person === person);
+
+/** 'full' or 'restricted' */
+function accessTo(id){
+  if(!N[id] && !PORTFOLIOS[id]) return 'restricted';
+  if(actingRole() === 'tenant_admin' || actingRole() === 'super_admin') return 'full';
+  if(!can('record.view')) return 'restricted';
+  const me = currentUser().person;
+  const mine = myFunction();
+  if(!mine) return 'full';                       // platform accounts are not function-scoped
+  if(PORTFOLIOS[id]) return PORTFOLIOS[id].org === mine ? 'full' : 'restricted';
+  if(matchesFunction(id, mine)) return 'full';
+  if(me && (N[id].lead === me || (N[id].team || []).some(t => t.p === me))) return 'full';
+  if(me && hasGrant(id, me)) return 'full';
+  return 'restricted';
+}
+var canRead = id => accessTo(id) === 'full';
+
+/** Does this record actually touch my function, or is it simply elsewhere?
+    Something that shares a goal, or sits either side of a dependency, is the
+    case worth surfacing — that is work cutting across the organisation. */
+function crossesMyFunction(id){
+  const mine = myFunction();
+  if(!mine || !N[id]) return false;
+  if(matchesFunction(id, mine)) return false;
+  const myIds = Object.values(N).filter(x => (x.tenant || 'T1') === activeTenant() && matchesFunction(x.id, mine))
+                                .map(x => x.id);
+  if(myIds.some(m => ancestors(m).indexOf(id) >= 0 || ancestors(id).indexOf(m) >= 0)) return true;
+  if(DEPS.some(d => (d.from === id && myIds.indexOf(d.to) >= 0) || (d.to === id && myIds.indexOf(d.from) >= 0))) return true;
+  const host = hostProgramme(id);
+  if(host && myIds.indexOf(host) >= 0) return true;
+  return false;
+}
+function crossFunctionWork(){
+  return Object.values(N).filter(x => (x.tenant || 'T1') === activeTenant() && crossesMyFunction(x.id));
+}
+/** counts for a "there is more here" note, without leaking anything */
+function outsideMyFunction(){
+  const all = Object.values(N).filter(x => (x.tenant || 'T1') === activeTenant());
+  return {total:all.length, mine:all.filter(x => canRead(x.id)).length,
+          crossing:all.filter(x => crossesMyFunction(x.id)).length};
+}
+
+function validateAccessRequest(d){
+  const p = [];
+  if(!d.node || !N[d.node]) p.push('node|Choose the record.');
+  else if(canRead(d.node)) p.push('node|You can already read that one.');
+  if((d.reason || '').trim().length < 10)
+    p.push('reason|Say why you need it. Whoever owns it has to weigh that up.');
+  return p;
+}
+function requestAccess(d){
+  const fn = functionOf(d.node) || (N[d.node] || {}).owner;
+  const pf = fn ? portfolioOf(fn) : null;
+  const id = createApproval({type:'access', node:d.node, ref:d.node,
+    title:'Access to ' + N[d.node].name, amount:null, days:0, note:d.reason.trim()});
+  const a = APPROVALS.find(x => x.id === id);
+  if(a){ a.reason = d.reason.trim(); a.forPerson = currentUser().person; a.owningFunction = fn; }
+  return id;
+}
+function grantFromApproval(a){
+  if(a.type !== 'access' || a.state !== 'approved' || !a.forPerson) return;
+  if(!hasGrant(a.node, a.forPerson))
+    GRANTS.push({node:a.node, person:a.forPerson, by:a.decidedBy, at:TODAY});
+}
+var myAccessRequests = () => APPROVALS.filter(a => a.type === 'access'
+  && a.forPerson === currentUser().person && a.tenant === activeTenant());
+var pendingAccessFor = id => APPROVALS.find(a => a.type === 'access' && a.node === id
+  && a.state === 'pending' && a.forPerson === currentUser().person);
+
+/* =============================================================================
+   Subscriptions.
+
+   Plans are defined by the super admin. A tenant does not become active by
+   clicking a button — an invoice is raised, the money arrives by bank
+   transfer, and somebody records that it did. That is slower than a card
+   payment and it is what most organisations of this size actually do.
+   ============================================================================= */
+
+var BANK = {name:'Desobra Ltd', bank:'Lloyds Bank plc', sortCode:'30-96-26',
+              account:'71428390', iban:'GB29 LOYD 3096 2671 4283 90', swift:'LOYDGB21012'};
+
+let PLANS = {
+  starter: {name:'Starter', price:450, currency:'GBP', period:'monthly', seats:25, active:true,
+    note:'One business function, the full delivery model, no integrations.',
+    features:['Up to 25 seats','1 business function','Goals, strategies and initiatives',
+              'Stage gates and RAID','Scorecards and reports','Email support']},
+  growth:  {name:'Growth', price:1250, currency:'GBP', period:'monthly', seats:100, active:true,
+    note:'Several functions, approvals and budgeting. Where most customers start.',
+    features:['Up to 100 seats','Unlimited business functions','Everything in Starter',
+              'Approvals with role-based levels','Budgeting, top-down and bottom-up',
+              'One finance or resource integration','Next business day support']},
+  enterprise:{name:'Enterprise', price:3400, currency:'GBP', period:'monthly', seats:500, active:true,
+    note:'Everything, with the integrations and the assurance a large organisation asks for.',
+    features:['Up to 500 seats','Everything in Growth','All integrations',
+              'Single sign-on and SCIM','Audit export','Named customer success contact',
+              'Four-hour response']},
+};
+var PLAN_ORDER = ['starter','growth','enterprise'];
+var SUB_STATE = {
+  trial:            {label:'Trial',            note:'Evaluating. Full access, ends on the date shown.'},
+  awaiting_payment: {label:'Awaiting payment', note:'Invoice raised. Activates when the transfer is recorded.'},
+  active:           {label:'Active',           note:'Paid and running.'},
+  overdue:          {label:'Overdue',          note:'Past the due date. Access continues for now.'},
+  suspended:        {label:'Suspended',        note:'Access withdrawn until payment is received.'},
+};
+
+let INVOICES = [];
+var nextInvoiceNo = () => 'INV-' + String(1041 + INVOICES.length);
+
+function validatePlan(d, existingKey){
+  const p = [];
+  if(!(d.name || '').trim()) p.push('name|Name the plan.');
+  else if(Object.entries(PLANS).some(([k, v]) => k !== existingKey
+    && v.name.toLowerCase() === d.name.trim().toLowerCase())) p.push('name|A plan with that name exists.');
+  if(!(+d.price >= 0)) p.push('price|Enter a price. Zero is allowed for an internal plan.');
+  if(!(+d.seats > 0)) p.push('seats|How many seats does it include?');
+  if(!d.period) p.push('period|Monthly or annual?');
+  return p;
+}
+function savePlan(key, d){
+  const k = key || d.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const isNew = !PLANS[k];
+  PLANS[k] = {name:d.name.trim(), price:+d.price, currency:d.currency || 'GBP',
+              period:d.period, seats:+d.seats, active:d.active !== false,
+              note:d.note || '', features:(d.features || '').split('\n').map(x => x.trim()).filter(Boolean)};
+  if(isNew && PLAN_ORDER.indexOf(k) < 0) PLAN_ORDER.push(k);
+  logAudit(isNew ? 'Plan created' : 'Plan changed', PLANS[k].name + ' at ' + money(PLANS[k].price / 1000)
+    .replace('£0.5m', '') + ' ' + PLANS[k].currency + ' ' + PLANS[k].period);
+  return k;
+}
+
+function raiseInvoice(tenantKey, planKey){
+  const t = TENANTS[tenantKey], plan = PLANS[planKey];
+  if(!t || !plan) return null;
+  const inv = {no:nextInvoiceNo(), tenant:tenantKey, plan:planKey, amount:plan.price,
+               currency:plan.currency, period:plan.period, issued:TODAY,
+               due:new Date(new Date(TODAY).getTime() + 30 * 86400000).toISOString().slice(0, 10),
+               reference:t.code + '-' + nextInvoiceNo().slice(4), state:'awaiting', paid:null, paidBy:null};
+  INVOICES.push(inv);
+  t.planKey = planKey;
+  t.plan = plan.name;
+  t.seats = plan.seats;
+  t.subscription = 'awaiting_payment';
+  logAudit('Invoice raised', inv.no + ' to ' + t.name + ' for ' + plan.name
+    + ', ' + plan.currency + ' ' + plan.price.toLocaleString('en-GB'));
+  return inv;
+}
+function recordPayment(invoiceNo, note){
+  const inv = INVOICES.find(i => i.no === invoiceNo);
+  if(!inv) return {ok:false, why:'No such invoice.'};
+  if(inv.state === 'paid') return {ok:false, why:'That invoice is already settled.'};
+  inv.state = 'paid';
+  inv.paid = TODAY;
+  inv.paidBy = currentUser().name;
+  inv.note = note || '';
+  const t = TENANTS[inv.tenant];
+  t.subscription = 'active';
+  t.active = true;
+  t.paidUntil = new Date(new Date(TODAY).getTime()
+    + (inv.period === 'annual' ? 365 : 30) * 86400000).toISOString().slice(0, 10);
+  logAudit('Payment recorded', inv.no + ' from ' + t.name + ' — tenant activated');
+  return {ok:true, invoice:inv};
+}
+var invoicesFor = t => INVOICES.filter(i => i.tenant === t);
+var awaitingPayment = () => INVOICES.filter(i => i.state === 'awaiting');
+var subscriptionOf = t => (TENANTS[t] || {}).subscription || 'trial';
+
+function seedBilling(){
+  INVOICES = [];
+  TENANTS.T1.planKey = 'enterprise'; TENANTS.T1.subscription = 'active'; TENANTS.T1.paidUntil = '2027-01-06';
+  INVOICES.push({no:'INV-1041', tenant:'T1', plan:'enterprise', amount:3400, currency:'GBP', period:'monthly',
+    issued:'2026-01-06', due:'2026-02-05', reference:'NWB-1041', state:'paid', paid:'2026-01-14',
+    paidBy:'Ines Duarte', note:'Annual prepayment, twelve months.'});
+  TENANTS.T2.planKey = 'growth'; TENANTS.T2.subscription = 'active'; TENANTS.T2.paidUntil = '2026-08-17';
+  INVOICES.push({no:'INV-1042', tenant:'T2', plan:'growth', amount:1250, currency:'GBP', period:'monthly',
+    issued:'2026-07-17', due:'2026-08-16', reference:'KES-1042', state:'paid', paid:'2026-07-21',
+    paidBy:'Ines Duarte', note:''});
+  TENANTS.T3.planKey = 'growth'; TENANTS.T3.subscription = 'awaiting_payment';
+  TENANTS.T3.active = false;
+  INVOICES.push({no:'INV-1043', tenant:'T3', plan:'growth', amount:1250, currency:'GBP', period:'monthly',
+    issued:'2026-07-04', due:'2026-08-03', reference:'HAL-1043', state:'awaiting', paid:null, paidBy:null});
+}
+
+/* =============================================================================
+   Templates.
+
+   Two kinds:
+
+     delivery  a way of working — the gates it has to pass and the milestones
+               it is expected to hit, positioned as a percentage of the
+               record's own dates rather than as fixed dates, so the same
+               template fits a six month project and a two year programme.
+
+     budget    a spending shape — how the money is expected to phase across
+               the life of the thing. A delivery project does not spend evenly;
+               it ramps.
+
+   Applying one writes ordinary records. Nothing is locked afterwards: the
+   gates, milestones and budget lines a template produces are the same objects
+   you would have typed by hand, and are edited the same way.
+
+   Anyone can turn their own record into a template. It arrives as a draft that
+   only they can see until a tenant administrator publishes it, because a
+   template library that anyone can add to stops being a library.
+   ============================================================================= */
+
+var TEMPLATE_KIND = {
+  delivery:{label:'Delivery', note:'Gates and milestones, positioned across the record\u2019s own dates'},
+  budget:  {label:'Budget',   note:'How spend is expected to phase over the life of the record'},
+};
+var TEMPLATE_STATE = {
+  draft:     {label:'Draft',     note:'Only you can see it. A tenant administrator has to publish it.'},
+  published: {label:'Published', note:'In the library for everyone in this tenant.'},
+  system:    {label:'Built in',  note:'Supplied with the platform. Copy it to make your own version.'},
+};
+
+let TEMPLATES = {};
+
+function seedTemplates(){
+  TEMPLATES = {};
+  const add = t => { TEMPLATES[t.id] = t; };
+
+  /* ---- delivery ---------------------------------------------------------- */
+  add({id:'tpl-waterfall', kind:'delivery', name:'Waterfall', scope:'system', tenant:null, state:'system',
+    note:'Sequential, with a decision point at the end of each phase. Suits work where the requirement is known and change is expensive.',
+    method:'waterfall', createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    gates:[['W0','Concept approved',0.02],['W1','Requirements signed off',0.18],
+           ['W2','Design signed off',0.36],['W3','Build complete',0.62],
+           ['W4','Test complete',0.82],['W5','Go live',0.94],['W6','Benefits realised',1.0]],
+    milestones:[['Requirements baselined',0.18],['Design baselined',0.36],['Build complete',0.62],
+                ['System test complete',0.78],['User acceptance complete',0.88],['In production',0.94]]});
+
+  add({id:'tpl-agile', kind:'delivery', name:'Agile', scope:'system', tenant:null, state:'system',
+    note:'Fixed cadence, variable scope. Fewer gates, and they fund the next increment rather than approving a specification.',
+    method:'agile', createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    gates:[['A0','Discovery complete',0.12],['A1','Alpha assessment',0.3],
+           ['A2','Private beta',0.55],['A3','Public beta',0.78],['A4','Live assessment',0.95]],
+    milestones:[['Discovery complete',0.12],['First increment in production',0.3],
+                ['Private beta with real users',0.55],['Public beta',0.78],
+                ['Live and iterating',0.92],['Retrospective and handover',1.0]],
+    cadence:{sprint:14, review:'fortnightly', showcase:'fortnightly'}});
+
+  add({id:'tpl-hybrid', kind:'delivery', name:'Hybrid', scope:'system', tenant:null, state:'system',
+    note:'Staged funding around an iterative build. The gates ask whether to keep paying; the increments decide what gets built.',
+    method:'hybrid', createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    gates:[['H0','Mandate',0.03],['H1','Business case approved',0.16],
+           ['H2','Architecture agreed',0.32],['H3','First increment accepted',0.5],
+           ['H4','Scale decision',0.7],['H5','Service transition',0.9],['H6','Benefits review',1.0]],
+    milestones:[['Business case approved',0.16],['Architecture agreed',0.32],
+                ['Increment one accepted',0.5],['Increment two accepted',0.66],
+                ['Scaled to all users',0.82],['Transitioned to run',0.92]],
+    cadence:{sprint:14, review:'monthly', showcase:'fortnightly'}});
+
+  /* ---- budget ------------------------------------------------------------ */
+  add({id:'tpl-b12-ramp', kind:'budget', name:'12 months, delivery ramp', scope:'system', tenant:null, state:'system',
+    note:'Slow start while the team forms, heaviest through build, tapering into transition. The usual shape for delivery work.',
+    months:12, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[4, 6, 8, 10, 11, 12, 12, 11, 9, 7, 6, 4]});
+
+  add({id:'tpl-b12-even', kind:'budget', name:'12 months, even', scope:'system', tenant:null, state:'system',
+    note:'A twelfth a month. Right for a licence or a standing team, wrong for delivery.',
+    months:12, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]});
+
+  add({id:'tpl-b6', kind:'budget', name:'6 months, delivery ramp', scope:'system', tenant:null, state:'system',
+    note:'The same shape compressed. Suits a single increment or a short remediation.',
+    months:6, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[10, 16, 22, 22, 18, 12]});
+
+  add({id:'tpl-b3-disc', kind:'budget', name:'3 months, discovery', scope:'system', tenant:null, state:'system',
+    note:'Front-loaded — a discovery spends most of its money on people in the first weeks.',
+    months:3, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[40, 35, 25]});
+
+  add({id:'tpl-blicence', kind:'budget', name:'Licence, annual in advance', scope:'system', tenant:null, state:'system',
+    note:'The whole term paid at the start. Nothing after month one.',
+    months:12, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]});
+
+  /* one already published by a tenant, so the library is not all built-in */
+  add({id:'tpl-nwb-reg', kind:'delivery', name:'Regulatory delivery', scope:'tenant', tenant:'T1', state:'published',
+    note:'What Compliance expects on anything with a regulatory deadline: evidence gates before build, not after.',
+    method:'waterfall', createdBy:'Daniel Boateng', createdAt:'2026-04-11', usedBy:2,
+    gates:[['R0','Obligation confirmed',0.05],['R1','Control design agreed',0.2],
+           ['R2','Evidence approach agreed',0.34],['R3','Build complete',0.6],
+           ['R4','Independent assurance',0.8],['R5','Regulator submission',0.95]],
+    milestones:[['Obligation mapped',0.05],['Controls designed',0.2],['Evidence approach agreed',0.34],
+                ['Shadow running',0.62],['Assurance sign-off',0.8],['Submitted',0.95]]});
+}
+
+/* what a given person may pick from */
+function templatesFor(kind){
+  return Object.values(TEMPLATES).filter(t =>
+    (!kind || t.kind === kind) &&
+    (t.scope === 'system'
+      || (t.tenant === activeTenant() && (t.state === 'published' || t.createdBy === currentUser().name))));
+}
+var templateDrafts = () => Object.values(TEMPLATES)
+  .filter(t => t.state === 'draft' && t.tenant === activeTenant());
+
+/* ---- applying ------------------------------------------------------------ */
+var atFraction = (e, f) => {
+  const start = e.bStart || e.fStart, end = e.bEnd || e.fEnd;
+  if(!start || !end) return null;
+  const span = days(start, end);
+  return new Date(new Date(start).getTime() + span * f * 86400000).toISOString().slice(0, 10);
+};
+
+function applyDeliveryTemplate(id, tplId, opts){
+  const e = N[id], t = TEMPLATES[tplId];
+  if(!e || !t || t.kind !== 'delivery') return {ok:false, why:'No such delivery template.'};
+  /* Gates and milestones belong to things that are delivered. A goal is an
+     outcome someone is chasing, not a piece of work with a build phase. */
+  if(!isDelivery(e.type))
+    return {ok:false, why:'A delivery template belongs on a programme, project, licence or people record — not on a ' + LEVEL[e.type].toLowerCase() + '.'};
+  if(!e.bStart || !e.bEnd) return {ok:false, why:'Set the baseline dates first — a template positions itself against them.'};
+  opts = opts || {};
+  const replace = opts.replace !== false;
+  let gatesAdded = 0, msAdded = 0, removed = 0;
+
+  if(replace){
+    removed = GATES.filter(g => g.node === id).length;
+    GATES = GATES.filter(g => g.node !== id);
+  }
+  (t.gates || []).forEach(([code, name, f], i) => {
+    const at = atFraction(e, f);
+    GATES.push({id:id + '-' + code, node:id, code, name, seq:i, planned:at, actual:null,
+                state:'planned', chair:e.lead || null, outcome:'', conditions:''});
+    gatesAdded++;
+  });
+  if(replace) e.ms = [];
+  (t.milestones || []).forEach(([name, f]) => {
+    e.ms.push([name, atFraction(e, f), null]);
+    msAdded++;
+  });
+  e.method = t.method || t.name;
+  e.templateId = tplId;
+  t.usedBy = (t.usedBy || 0) + 1;
+  logAudit('Delivery template applied', t.name + ' to ' + e.name
+    + ' — ' + gatesAdded + ' gates, ' + msAdded + ' milestones');
+  return {ok:true, gates:gatesAdded, milestones:msAdded, removed};
+}
+
+function applyBudgetTemplate(id, tplId, opts){
+  const e = N[id], t = TEMPLATES[tplId];
+  if(!e || !t || t.kind !== 'budget') return {ok:false, why:'No such budget template.'};
+  opts = opts || {};
+  const total = opts.total != null ? +opts.total : (ownEnvelope(id) + (initiativeCost(id) || 0));
+  if(!(total > 0)) return {ok:false, why:'This record has no budget to phase. Enter one first.'};
+  const weights = t.profile || [];
+  const sum = weights.reduce((a, b) => a + b, 0) || 1;
+  const removed = BUDGET.filter(b => b.node === id && b.kind === 'forecast').length;
+  BUDGET = BUDGET.filter(b => !(b.node === id && b.kind === 'forecast'));
+  let added = 0, placed = 0;
+  weights.forEach((w, i) => {
+    if(i >= PERIODS.length) return;
+    const amount = Math.round(total * (w / sum));
+    if(!amount) return;
+    BUDGET.push({node:id, period:PERIODS[i], kind:'forecast', amount});
+    added++; placed += amount;
+  });
+  e.budgetTemplateId = tplId;
+  logAudit('Budget template applied', t.name + ' to ' + e.name + ' — ' + money(placed) + ' phased');
+  return {ok:true, lines:added, placed, removed,
+    truncated:weights.length > PERIODS.length ? weights.length - PERIODS.length : 0};
+}
+
+/* ---- making one from a record -------------------------------------------- */
+function validateTemplateFrom(d){
+  const p = [];
+  if(!d.node || !N[d.node]) p.push('node|Choose the record to copy.');
+  if(!(d.name || '').trim()) p.push('name|Name the template.');
+  else if(Object.values(TEMPLATES).some(t => t.name.toLowerCase() === d.name.trim().toLowerCase()
+    && (t.scope === 'system' || t.tenant === activeTenant())))
+    p.push('name|A template with that name is already in your library.');
+  if((d.note || '').trim().length < 15)
+    p.push('note|Say when someone should reach for this one. That is the whole value of a library.');
+  if(!TEMPLATE_KIND[d.kind]) p.push('kind|Delivery or budget?');
+  if(d.kind === 'delivery'){
+    const e = N[d.node] || {};
+    if(!ownGates(d.node).length && !(e.ms || []).length)
+      p.push('node|That record has no gates and no milestones, so there is nothing to copy.');
+  }
+  if(d.kind === 'budget'){
+    if(!lines(d.node, 'forecast').length) p.push('node|That record has no forecast to copy.');
+  }
+  return p;
+}
+
+function templateFromRecord(d){
+  const e = N[d.node];
+  const id = 'tpl-' + d.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32)
+    + '-' + Object.keys(TEMPLATES).length;
+  const base = {id, kind:d.kind, name:d.name.trim(), note:d.note.trim(),
+                scope:'tenant', tenant:activeTenant(), state:'draft',
+                createdBy:currentUser().name, createdAt:TODAY, usedBy:0, fromRecord:d.node};
+  if(d.kind === 'delivery'){
+    const span = days(e.bStart, e.bEnd) || 1;
+    const frac = when => when ? Math.max(0, Math.min(1, days(e.bStart, when) / span)) : 0;
+    base.method = e.method || 'custom';
+    base.gates = ownGates(d.node).map((g, i) => [g.code, g.name, Math.round(frac(g.planned) * 100) / 100]);
+    base.milestones = (e.ms || []).filter(m => m[1]).map(m => [m[0], Math.round(frac(m[1]) * 100) / 100]);
+  } else {
+    const ls = lines(d.node, 'forecast');
+    const byPeriod = PERIODS.map(p => ls.filter(x => x.period === p).reduce((a, b) => a + b.amount, 0));
+    const last = byPeriod.reduce((acc, v, i) => v > 0 ? i : acc, 0);
+    base.months = last + 1;
+    base.profile = byPeriod.slice(0, last + 1);
+  }
+  TEMPLATES[id] = base;
+  logAudit('Template drafted', base.name + ' from ' + e.name + ' — awaiting publication');
+  return id;
+}
+
+function publishTemplate(id){
+  const t = TEMPLATES[id];
+  if(!t) return {ok:false, why:'No such template.'};
+  if(t.state === 'system') return {ok:false, why:'That one is built in.'};
+  if(!can('tenant.settings')) return {ok:false, why:'Only a tenant administrator can publish to the library.'};
+  t.state = t.state === 'published' ? 'draft' : 'published';
+  logAudit(t.state === 'published' ? 'Template published' : 'Template withdrawn',
+    t.name + ' — ' + (t.state === 'published' ? 'now visible to everyone in the tenant' : 'back to draft'));
+  return {ok:true, state:t.state};
+}
+function deleteTemplate(id){
+  const t = TEMPLATES[id];
+  if(!t || t.state === 'system') return false;
+  delete TEMPLATES[id];
+  logAudit('Template removed', t.name);
+  return true;
+}
+
+/* ---- import and export --------------------------------------------------- */
+function exportTemplate(id){
+  const t = TEMPLATES[id];
+  if(!t) return null;
+  const {usedBy, fromRecord, ...rest} = t;
+  return JSON.stringify(Object.assign({}, rest, {exported:TODAY, from:'Meridian'}), null, 2);
+}
+function importTemplate(text){
+  let raw;
+  try { raw = JSON.parse(text); }
+  catch(e){ return {ok:false, why:'That is not valid JSON.'}; }
+  if(!raw || !TEMPLATE_KIND[raw.kind]) return {ok:false, why:'No recognisable template kind in that file.'};
+  if(!(raw.name || '').trim()) return {ok:false, why:'The template has no name.'};
+  if(raw.kind === 'delivery' && !Array.isArray(raw.gates) && !Array.isArray(raw.milestones))
+    return {ok:false, why:'A delivery template needs gates or milestones.'};
+  if(raw.kind === 'budget' && !Array.isArray(raw.profile))
+    return {ok:false, why:'A budget template needs a profile.'};
+  if(raw.kind === 'budget' && raw.profile.some(x => isNaN(+x) || +x < 0))
+    return {ok:false, why:'The profile has to be a list of numbers, none negative.'};
+  let name = raw.name.trim(), n = 1;
+  while(Object.values(TEMPLATES).some(t => t.name.toLowerCase() === name.toLowerCase()))
+    name = raw.name.trim() + ' (' + (++n) + ')';
+  const id = 'tpl-imported-' + Object.keys(TEMPLATES).length;
+  TEMPLATES[id] = Object.assign({}, raw, {id, name, scope:'tenant', tenant:activeTenant(),
+    state:'draft', createdBy:currentUser().name, createdAt:TODAY, usedBy:0});
+  logAudit('Template imported', name + ' — arrived as a draft');
+  return {ok:true, id, name, renamed:name !== raw.name.trim()};
+}
+
+/* =============================================================================
    Creation. Everything the UI can add goes through here, so the rules live in
    one place and the same validation runs whatever screen you are on.
    ============================================================================= */
@@ -2686,6 +3326,8 @@ function createPortfolio(d){
 }
 
 seedConnectors();
+seedBilling();
+seedTemplates();
 seedGates();
 seedComments();
 seedBudget();
@@ -2711,7 +3353,9 @@ const MODULES = [
 
 let S = {view:'dash', type:'project', tab:'dashboard', rec:null, pf:null, raidTab:'risks',
          f:{q:'',org:'',health:'',band:'',goal:'',kind:''}, drawer:null, nd:null, report:'status',
-         settings:'personal', appr:'mine', sel:[], fnDefaultFor:null};
+         settings:'personal', appr:'mine', sel:[], fnDefaultFor:null,
+         si:{email:'', pass:'', byeName:null}, billing:'plans', arReason:'',
+         tpl:'delivery', tplImportMsg:null};
 
 function blankNode(type){
   return {type:type, name:'', code:'', parent:'', owner:'', lead:'', state:'proposed',
@@ -2739,6 +3383,8 @@ function renderNav(){
   }
   const manage = [];
   if(can('record.view')) manage.push({v:'approvals', l:'Approvals', n:myApprovals().length || null});
+  if(can('record.view')) manage.push({v:'templates', l:'Templates',
+    n:can('tenant.settings') && templateDrafts().length ? templateDrafts().length : null});
   if(can('record.create')) manage.push({v:'new', l:'New record'});
   if(can('tenant.reference')) manage.push({v:'functions', l:'Business functions', n:businessFunctions().length});
   if(can('tenant.reference')) manage.push({v:'ref', l:'Reference data'});
@@ -2748,6 +3394,8 @@ function renderNav(){
   if(manage.length){ items.push({t:'lbl', l:'Manage'}); manage.forEach(x => items.push(x)); }
   const admin = [];
   if(can('platform.tenants')) admin.push({v:'platform', l:'Platform', n:Object.keys(TENANTS).length});
+  if(can('platform.billing')) admin.push({v:'billing', l:'Subscriptions',
+    n:awaitingPayment().length || null});
   admin.push({v:'settings', l:'Settings'});
   admin.push({v:'profile', l:'My profile'});
   if(can('tenant.settings') && !setupProgress().complete)
@@ -2762,7 +3410,7 @@ function renderNav(){
 
 function renderFilters(){
   const show = !S.rec && ['ref','new','profile','settings','access','platform','approvals',
-    'setup','functions','integrations'].indexOf(S.view) < 0;
+    'setup','functions','integrations','templates','billing'].indexOf(S.view) < 0;
   const bar = $('#fbar');
   if(!show){ bar.style.display = 'none'; return; }
   bar.style.display = '';
@@ -2953,6 +3601,16 @@ function listTable(ids){
     const e = N[id], sc = scorecard(id), b = band(sc.total)[0], p = progress(id);
     const slip = days(e.bEnd,e.fEnd)||0, r = raidFor(id);
     const raidN = r.risks.length + r.issues.length + r.actions.length;
+    if(!canRead(id)){
+      const fnm = functionOf(id) ? (tORG()[functionOf(id)] || {}).name : null;
+      return `<tr class="locked">
+        ${selectable ? '<td class="selcol"></td>' : ''}
+        <td><div class="nm"><span class="lvl">${LEVEL[e.type].slice(0,4)}</span>
+          <button class="lnk" data-rec="${id}">${esc(e.name)}</button>
+          <span class="chip" title="Outside your business function">🔒 ${esc(fnm || 'other function')}</span></div></td>
+        <td colspan="6" class="meta">Outside your business function${crossesMyFunction(id) ? ' — but it crosses your work' : ''}.
+          <button class="lnk sm" data-rec="${id}">Ask for access</button></td></tr>`;
+    }
     const on = S.sel.indexOf(id) >= 0;
     return `<tr class="${on ? 'selrow' : e.reported && diverges(id) ? 'flag' : ''}">
       ${selectable ? `<td class="selcol"><input type="checkbox" data-sel="${id}" ${on ? 'checked' : ''}></td>` : ''}
@@ -2975,6 +3633,7 @@ function listTable(ids){
 }
 
 function dashPanel(ids, title){
+  ids = ids.filter(id => canRead(id));
   const scores = ids.map(id => scorecard(id).total);
   const avg = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
   const bands = {'On track':0,'Watch':0,'Concern':0,'Intervene':0};
@@ -3316,7 +3975,7 @@ function vRecord(){
         <button class="btn btn-sm" id="ex-csv">Excel</button>
         ${S.tab==='raid'   ? ['risk','issue','action','decision'].map(k=>newBtn(k,id,`New ${k}`)).join(' ') : ''}
         ${S.tab==='change' ? newBtn('change',id,'New change request') : ''}
-        ${S.tab==='team'   ? newBtn('teamMember',id,'Add team member') : ''}
+        ${S.tab==='team'   ? `<button class="btn btn-dark btn-sm" data-teamadd="${id}">Add team members</button>` : ''}
         ${S.tab==='gates'  ? newBtn('gate',id,'Add stage gate') : ''}
         ${S.tab==='overview' ? [...new Set(NODE_RULES.filter(r=>r[1]===e.type).map(r=>r[0]))]
             .map(ct=>`<button class="btn btn-sm noprint" data-new="node:${ct}:${id}">Add ${esc(LEVEL[ct].toLowerCase())}</button>`).join(' ') : ''}
@@ -3325,9 +3984,9 @@ function vRecord(){
     <div class="tabs">${tabs}</div>
     ${S.tab==='overview' ? approvalStrip(id,'record',null,'Approve '+e.name,plannedTotal(id),0) + recOverview(id, slip)
     : S.tab==='score'    ? spine(sc, id, e.hist) + methodBlock(sc)
-    : S.tab==='budget'   ? approvalStrip(id,'budget',null,'Budget approval',ownEnvelope(id),0) + budgetPanel(id)
+    : S.tab==='budget'   ? approvalStrip(id,'budget',null,'Budget approval',ownEnvelope(id),0) + templateStrip(id,'budget') + budgetPanel(id)
     : S.tab==='reports'  ? reportPanel(id)
-    : S.tab==='gates'    ? approvalStrip(id,'gate',(nextGate(id)||{}).id,'Gate approval',null,0) + gatePanel(id)
+    : S.tab==='gates'    ? approvalStrip(id,'gate',(nextGate(id)||{}).id,'Gate approval',null,0) + templateStrip(id,'delivery') + gatePanel(id)
     : S.tab==='team'     ? teamPanel(id)
     : S.tab==='raid'     ? raidPanel([id])
     : S.tab==='change'   ? approvalStrip(id,'change',null,'Change approval',0,0) + changePanel([id])
@@ -3570,7 +4229,7 @@ function vDash(){
   const pendingC = CHANGES.filter(c=>c.state==='submitted'||c.state==='draft').length;
   const mine = myFunction();
   const scoped = S.f.org && tORG()[S.f.org] ? S.f.org : '';
-  return `<p class="eyebrow">${scoped ? esc(tORG()[scoped].name) : 'Group portfolio office'}</p>
+  return accessBanner() + `<p class="eyebrow">${scoped ? esc(tORG()[scoped].name) : 'Group portfolio office'}</p>
     <h1>Dashboards</h1>
     <p class="sub">${scoped
       ? 'Showing what ' + esc(tORG()[scoped].name) + ' owns, plus everything under the goals it is accountable for.'
@@ -3724,6 +4383,11 @@ function validateUpdate(){
 
 function drawBody(){
   if(S.drawer.mode === 'create' && S.drawer.kind === 'troubleshoot') $('#dwb').innerHTML = troubleshootBody();
+  else if(S.drawer.mode === 'plan') $('#dwb').innerHTML = planBody();
+  else if(S.drawer.mode === 'tplfrom') $('#dwb').innerHTML = templateFromBody();
+  else if(S.drawer.mode === 'tplimport') $('#dwb').innerHTML = templateImportBody();
+  else if(S.drawer.mode === 'quickfn') $('#dwb').innerHTML = quickFunctionBody();
+  else if(S.drawer.mode === 'teamadd') $('#dwb').innerHTML = teamAddBody();
   else if(S.drawer.mode === 'company') $('#dwb').innerHTML = companyBody();
   else if(S.drawer.mode === 'connector') $('#dwb').innerHTML = connectorBody();
   else if(S.drawer.mode === 'create') $('#dwb').innerHTML = createBody();
@@ -3760,6 +4424,15 @@ function download(name, text, mime){
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
 }
+function downloadFile(name, text, type){
+  const blob = new Blob([text], {type:type || 'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function exportCSV(){
   const tbl = $('#maintable');
   if(!tbl){ toast('Nothing tabular on this tab. Try List, RAID or Change control.'); return; }
@@ -3917,7 +4590,9 @@ function vNewNode(){
           <select id="nd-owner" ${delivery || T === 'goal' ? '' : 'disabled'}>
             <option value="">${delivery || T === 'goal' ? 'Choose' : 'Inherited from the goal above'}</option>
             ${Object.entries(tORG()).map(([k,v]) => `<option value="${k}" ${d.owner === k ? 'selected' : ''}>${esc(v.name)} (${esc(v.kind)})</option>`).join('')}</select>${msg('owner')}
-          <div class="hint">${ownerHint(d)}</div></div>
+          <div class="hint">${ownerHint(d)}
+            ${(delivery || T === 'goal') && can('tenant.reference')
+              ? ` <button class="lnk sm" id="nd-quickfn">Not listed? Add a business function</button>` : ''}</div></div>
       </div></div></div>
 
     ${T === 'goal' ? `<div class="panel" style="margin-bottom:15px">
@@ -4167,6 +4842,7 @@ const CREATE = {
   user:      {title:'Invite someone',      fn:createUser,       val:d => validateUser(d)},
   tenant:    {title:'New tenant',          fn:createTenant,     val:validateTenant},
   function:  {title:'New business function', fn:createFunction,  val:d => validateFunction(d)},
+  plan:      {title:'New plan',            fn:d => savePlan(null, d), val:d => validatePlan(d)},
 };
 
 const nodePick = sel => `<select id="c-node"><option value="">Choose a record</option>
@@ -4193,6 +4869,7 @@ function openCreate(kind, scope){
                                               tenant:isPlatform() ? '' : currentUser().tenant, person:''});
   if(kind === 'tenant')     Object.assign(d, {name:'', code:'', plan:'Growth', seats:50, region:'United Kingdom', currency:'GBP'});
   if(kind === 'function')   Object.assign(d, {name:'', code:'OU-', kind:'', head:'', purpose:'', costCentre:'', withPortfolio:true});
+  if(kind === 'plan')       Object.assign(d, {name:'', price:'', currency:'GBP', period:'monthly', seats:'', note:'', features:'', active:true});
   if(kind === 'gate')       Object.assign(d, {name:'', planned:'', actual:'', state:'planned',
                                               chair:(N[scope]||{}).lead || '', outcome:'', conditions:''});
   S.drawer = {mode:'create', kind, draft:d, probs:[]};
@@ -4296,6 +4973,7 @@ function createBody(){
       <div class="f${bad('mgr')}" data-f="mgr"><label for="c-mgr">Line manager</label>${peoplePick('mgr', d.mgr, 'None')}${msg('mgr')}</div>
       <div class="f${bad('cap')}" data-f="cap"><label for="c-cap">Days per week</label><input type="number" id="c-cap" min="0" max="5" step="0.5" value="${esc(d.cap)}">${msg('cap')}</div></div>`;
 
+  if(kind === 'plan') return planBody();
   if(kind === 'function') return functionBody();
 
   if(kind === 'user'){
@@ -4823,6 +5501,9 @@ function repHead(ref, title, stamp){
       Produced ${esc(stamp)}</div></div>`;
 }
 
+/* The status report is the one that gets printed and taken into a room, so it
+   gets a masthead, a verdict band you can read across a table, and page-break
+   control. Everything on it comes off the record. */
 function repStatus(ref, stamp){
   const isPf = !!PORTFOLIOS[ref];
   const sc = isPf ? portfolioScorecard(ref) : scorecard(ref);
@@ -4832,7 +5513,21 @@ function repStatus(ref, stamp){
   const bv = isPf ? null : budgetVariance(ref);
   const e = isPf ? null : N[ref];
   const nx = nextGate(ref);
-  return repHead(ref, 'Status report', stamp) + `
+  const co = companyOf(activeTenant()) || {};
+  const bb2 = band(sc.total);
+  const rag2 = isPf ? null : computedHealth(ref);
+  return `<div class="pr-masthead">
+      <div><b>${esc(co.legalName || TENANTS[activeTenant()].name)}</b>
+        <span>${esc(isPf ? 'Portfolio status report' : LEVEL[N[ref].type] + ' status report')}</span></div>
+      <div class="pr-period">${esc(PERIODS[7])}</div></div>
+    <div class="pr-verdictband v-${bb2[0]}">
+      <div class="vscore">${sc.total}</div>
+      <div class="vband"><b>${esc(bb2[1])}</b><span>composite score, ${esc(band(sc.total)[1].toLowerCase())}</span></div>
+      ${rag2 ? `<div class="vrag"><b>${esc(rag2.replace('_', ' '))}</b><span>calculated health</span></div>` : ''}
+      ${bv ? `<div class="vrag"><b>${bv.burn}%</b><span>of plan spent</span></div>` : ''}
+      ${!isPf && N[ref].bEnd ? `<div class="vrag"><b>${(days(N[ref].bEnd, N[ref].fEnd) || 0) > 0
+        ? '+' + days(N[ref].bEnd, N[ref].fEnd) + 'd' : 'on plan'}</b><span>against baseline</span></div>` : ''}
+    </div>` + repHead(ref, 'Status report', stamp) + `
     <div class="pr-sec"><h2>Position</h2>
       <dl class="pr-facts">
         <div><dt>Score</dt><dd>${sc.total}</dd></div>
@@ -4873,7 +5568,12 @@ function repStatus(ref, stamp){
           isOverdue(a) ? 'Overdue' : cap(a.state)]))}</div>` : ''}
     ${!isPf && (N[ref].asks || []).length ? `<div class="pr-sec"><h2>Decisions requested</h2>
       <ol class="pr-ask">${N[ref].asks.map(a => `<li>${esc(a)}</li>`).join('')}</ol></div>` : ''}
-    <div class="pr-foot">Status report produced from Meridian on ${esc(stamp)} for ${esc(PERIODS[7])}.</div>`;
+    <div class="pr-foot">
+      <b>${esc(scopeName(ref))}</b> · ${esc(PERIODS[7])} · produced ${esc(stamp)}
+      ${co.legalName ? ' · ' + esc(co.legalName) : ''}<br>
+      Bands: 80 and above on track, 65 to 79 watch, 50 to 64 concern, below 50 intervene. Calculated health is derived
+      from open risk, slippage against baseline and inbound dependencies — it is not the health the owner reported.
+    </div>`;
 }
 
 function repBusiness(ref, stamp){
@@ -5035,7 +5735,8 @@ function identityBar(){
           <select id="tenant-sel">${tenants.map(t =>
             `<option value="${t}" ${activeTenant() === t ? 'selected' : ''}>${esc(TENANTS[t].name)}${TENANTS[t].active ? '' : ' (suspended)'}</option>`).join('')}</select></label>`
         : `<span class="tname">${esc(TENANTS[u.tenant] ? TENANTS[u.tenant].name : '')}</span>`}
-      <label class="tsel noprint" style="margin-left:auto"><span>View as</span>
+      <button class="btn btn-sm noprint" id="sign-out" style="margin-left:auto">Sign out</button>
+      <label class="tsel noprint"><span>View as</span>
         <select id="user-sel">${ROLE_ORDER.map(role => {
           const opts = Object.entries(USERS).filter(([, x]) => x.role === role && x.active);
           return opts.length ? `<optgroup label="${esc(ROLES[role].label)}">${opts.map(([k, x]) =>
@@ -5822,6 +6523,474 @@ function connectorBody(){
           <td class="meta">${esc(c)}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
 }
 
+/* ===================== sign in =========================================== */
+function vSignIn(){
+  const err = AUTH.lastError;
+  return `<div class="signin">
+    <div class="aside">
+      <div class="brandmark"><b>Meridian</b><span>Portfolio office</span></div>
+      <div class="pitch">
+        <h2>Strategy at the top, delivery underneath, and one number that reconciles.</h2>
+        <p>Goals belong to a business function. Everything beneath one rolls up to it, budget is attributed once,
+          and a portfolio is a lens over a function rather than another folder to keep in step.</p>
+      </div>
+      <dl>
+        <div><dt>Estate</dt><dd>£38.2m</dd></div>
+        <div><dt>Records</dt><dd>34</dd></div>
+        <div><dt>Reconciles</dt><dd>exactly</dd></div>
+      </dl>
+    </div>
+    <div class="panel-r">
+    <form class="card" id="signin-form" autocomplete="on">
+      <div class="brandmark"><b>Meridian</b><span>Portfolio office</span></div>
+      <h1>Sign in</h1>
+      <p class="sub">Use your work email. If you have not been given an account, ask your tenant administrator.</p>
+      ${err ? `<div class="signin-err">${esc(err)}</div>` : ''}
+      <div class="f"><label for="si-email">Work email</label>
+        <input type="email" id="si-email" class="mn" autocomplete="username"
+          value="${esc(S.si.email || '')}" placeholder="you@example.com"></div>
+      <div class="f" style="margin-top:14px"><label for="si-pass">Password</label>
+        <input type="password" id="si-pass" autocomplete="current-password" value="${esc(S.si.pass || '')}"></div>
+      <label class="inl" style="margin-top:14px"><input type="checkbox" id="si-remember"
+        ${AUTH.remember ? 'checked' : ''} style="width:auto"> Keep me signed in on this device</label>
+      <button class="btn btn-dark" id="si-go" style="width:100%;padding:10px;margin-top:18px">Sign in</button>
+      <div class="signin-note">
+        <b>This is a prototype.</b> There is no server and no real authentication — the password below is
+        printed on the screen. Nothing you enter leaves your browser, and nothing is stored.
+      </div>
+      <details class="signin-accounts"><summary>Accounts you can use</summary>
+        <p class="hint" style="margin:8px 0">Password for all of them: <span class="mn"><b>${esc(DEMO_PASSWORD)}</b></span></p>
+        <table class="t"><thead><tr><th>Role</th><th>Who</th><th>Email</th></tr></thead><tbody>
+          ${ROLE_ORDER.map(r => {
+            const u = Object.entries(USERS).find(([, x]) => x.role === r && x.active);
+            return u ? `<tr><td><span class="rolechip r-${r}">${esc(ROLES[r].label)}</span></td>
+              <td>${esc(u[1].name)}</td>
+              <td><button type="button" class="lnk sm mn" data-usepick="${esc(u[1].email)}">${esc(u[1].email)}</button></td></tr>` : '';
+          }).join('')}
+          <tr><td><span class="rolechip r-tenant_user">Tenant user</span></td><td>Maya Srinivasan</td>
+            <td><button type="button" class="lnk sm mn" data-usepick="maya.srinivasan@example.com">maya.srinivasan@example.com</button></td></tr>
+        </tbody></table>
+        <p class="hint" style="margin-top:8px">Sign in as Maya to see a tenant user scoped to one business function.</p>
+      </details>
+    </form>
+    </div>
+  </div>`;
+}
+
+function vSignedOut(){
+  return `<div class="signin">
+    <div class="aside">
+      <div class="brandmark"><b>Meridian</b><span>Portfolio office</span></div>
+      <div class="pitch"><h2>Signed out.</h2>
+        <p>Nothing was saved. This prototype holds everything in memory, so the estate resets to its seeded state
+          each time the page loads.</p></div>
+      <dl><div><dt>Session</dt><dd>ended</dd></div></dl>
+    </div>
+    <div class="panel-r">
+    <div class="card">
+      <div class="brandmark"><b>Meridian</b><span>Portfolio office</span></div>
+      <h1>Signed out</h1>
+      <p class="sub">${esc(S.si.byeName || 'You')} ${S.si.byeName ? 'has' : 'have'} been signed out.
+        Anything unsaved has gone — this prototype keeps everything in memory.</p>
+      <button class="btn btn-dark" id="si-again" style="width:100%;padding:10px;margin-top:18px">Sign in again</button>
+    </div>
+    </div>
+  </div>`;
+}
+
+/* ===================== restricted records ================================ */
+function restrictedPanel(id){
+  const e = N[id];
+  const fn = functionOf(id) || e.owner;
+  const owner = fn ? tORG()[fn] : null;
+  const head = owner ? PEOPLE[owner.head] : null;
+  const pending = pendingAccessFor(id);
+  const crossing = crossesMyFunction(id);
+  return `<p class="eyebrow">${esc(LEVEL[e.type])} · outside your business function</p>
+    <h1>${esc(e.name)}</h1>
+    <div class="lockwrap">
+      <div class="lockmark">🔒</div>
+      <div style="flex:1;min-width:240px">
+        <h2 style="margin-bottom:5px">You can see this exists, but not read it</h2>
+        <p class="sub">It belongs to ${owner ? '<b>' + esc(owner.name) + '</b>' : 'another business function'},
+          and you are in ${myFunction() ? '<b>' + esc(tORG()[myFunction()].name) + '</b>' : 'none'}.
+          ${crossing ? 'It crosses your function, which is why it appears in your lists at all.'
+                     : 'It does not touch your work directly.'}</p>
+      </div>
+    </div>
+
+    <div class="sec"><div class="sechead"><h2>What you can see</h2>
+      <p>Enough to know who to ask, and nothing else</p></div>
+      <div class="fields">
+        <div><dt>Type</dt><dd>${esc(LEVEL[e.type])}</dd></div>
+        <div><dt>Business function</dt><dd>${owner ? esc(owner.name) : 'not set'}</dd></div>
+        <div><dt>Function owner</dt><dd>${head ? esc(head.name) : 'nobody named'}</dd></div>
+        <div><dt>Why it appears to you</dt><dd>${crossing
+          ? 'It shares a goal, a dependency or a programme with something in your function.'
+          : 'It is in your tenant.'}</dd></div>
+      </div>
+      <p class="hint" style="margin-top:10px">No dates, money, risks, commentary or people are shown until access
+        is granted. This page is the whole of what you can see.</p></div>
+
+    ${pending ? `<div class="sec"><div class="panel pad" style="border-left:3px solid var(--amber)">
+      <b>Request sent.</b> ${esc(head ? head.name : 'The function owner')} has it, raised
+      ${fmtDate(pending.raisedAt)}. You will get access as soon as it is approved.
+      <div class="wrap2" style="margin-top:8px">Your reason: ${esc(pending.reason || pending.note || '')}</div></div></div>`
+    : `<div class="sec"><div class="sechead"><h2>Ask for access</h2>
+        <p>It goes to whoever owns the function, not to an administrator</p></div>
+        <div class="panel pad">
+          <div class="f"><label for="ar-reason">Why do you need it</label>
+            <textarea id="ar-reason" placeholder="Our onboarding pilot depends on their tier one lineage. I need to see the milestone dates to plan around them.">${esc(S.arReason || '')}</textarea>
+            <div class="hint">Whoever owns it has to weigh this up, so a sentence of context gets a faster answer than
+              &ldquo;need access&rdquo;.</div></div>
+          <button class="btn btn-dark" data-askaccess="${id}" style="margin-top:14px">Send the request</button>
+        </div></div>`}`;
+}
+
+function accessBanner(){
+  const o = outsideMyFunction();
+  if(!myFunction() || o.mine === o.total) return '';
+  const hidden = o.total - o.mine;
+  return `<div class="preview" style="margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <span>You can read <b>${o.mine}</b> of ${o.total} records in this tenant. The other ${hidden}
+      belong to business functions you are not in — ${o.crossing
+        ? '<b>' + o.crossing + '</b> of them cross your work and are listed, locked.'
+        : 'none of them touch your work.'}</span>
+    ${myAccessRequests().filter(a => a.state === 'pending').length
+      ? `<span class="chip a" style="margin-left:auto">${myAccessRequests().filter(a => a.state === 'pending').length} request awaiting</span>` : ''}</div>`;
+}
+
+/* ===================== subscriptions ===================================== */
+function vBilling(){
+  $('#crumb').innerHTML = `<b>Subscriptions</b>`;
+  const tabs = [['plans','Plans'], ['tenants','Tenant subscriptions'], ['invoices','Invoices']];
+  const pick = tabs.some(([k]) => k === S.billing) ? S.billing : 'plans';
+  const owed = awaitingPayment().reduce((s, i) => s + i.amount, 0);
+  const mrr = Object.keys(TENANTS).filter(t => subscriptionOf(t) === 'active')
+    .reduce((s, t) => { const p = PLANS[TENANTS[t].planKey]; return s + (p ? (p.period === 'annual' ? p.price / 12 : p.price) : 0); }, 0);
+
+  return `<div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px"><p class="eyebrow">Super admin</p><h1>Subscriptions</h1>
+      <p class="sub">Plans, what each tenant is on, and what has been paid. Activation is manual: an invoice is
+      raised, the money arrives by bank transfer, and somebody records that it did.</p></div>
+      <div style="padding-top:22px">${newBtn('plan','','New plan')}</div></div>
+
+    <dl class="vitals" style="margin-top:18px">
+      <div class="vital"><dt>Plans</dt><dd>${PLAN_ORDER.filter(k => PLANS[k].active).length}</dd>
+        <div class="nt">${PLAN_ORDER.filter(k => !PLANS[k].active).length} retired</div></div>
+      <div class="vital"><dt>Monthly recurring</dt><dd>£${Math.round(mrr).toLocaleString('en-GB')}</dd>
+        <div class="nt">active tenants only</div></div>
+      <div class="vital"><dt>Awaiting payment</dt><dd style="color:${owed ? 'var(--amber)' : ''}">£${owed.toLocaleString('en-GB')}</dd>
+        <div class="nt">${awaitingPayment().length} invoice${awaitingPayment().length === 1 ? '' : 's'}</div></div>
+      <div class="vital"><dt>Active tenants</dt><dd>${Object.keys(TENANTS).filter(t => subscriptionOf(t) === 'active').length}
+        <span class="u">/${Object.keys(TENANTS).length}</span></dd></div>
+    </dl>
+
+    <div class="tabs">${tabs.map(([k, l]) =>
+      `<button data-billing="${k}" class="${pick === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    ${pick === 'plans' ? billPlans() : pick === 'tenants' ? billTenants() : billInvoices()}`;
+}
+
+function billPlans(){
+  return `<div class="plangrid">
+    ${PLAN_ORDER.map(k => { const p = PLANS[k];
+      const on = Object.keys(TENANTS).filter(t => TENANTS[t].planKey === k).length;
+      return `<div class="panel plan ${p.active ? '' : 'retired'}">
+        <div class="pad">
+          <div style="display:flex;gap:9px;align-items:baseline"><h2>${esc(p.name)}</h2>
+            ${p.active ? '' : '<span class="chip">retired</span>'}</div>
+          <div class="planprice">£${p.price.toLocaleString('en-GB')}<span>${esc(p.currency)} ${esc(p.period)}</span></div>
+          <p style="font-size:13px;color:var(--ink-2);margin:8px 0 0">${esc(p.note)}</p>
+          <ul class="planfeat">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+          <div class="meta" style="margin-top:11px">${p.seats} seats · ${on} tenant${on === 1 ? '' : 's'} on it</div>
+          <div style="margin-top:12px;display:flex;gap:7px" class="noprint">
+            <button class="btn btn-sm" data-editplan="${k}">Edit</button>
+            <button class="btn btn-sm" data-toggleplan="${k}">${p.active ? 'Retire' : 'Reinstate'}</button></div>
+        </div></div>`;
+    }).join('')}</div>
+    <p class="hint" style="margin-top:12px">Retiring a plan stops it being offered to new tenants. Anyone already on
+      it stays on it and keeps the price they agreed.</p>`;
+}
+
+function billTenants(){
+  return `<table class="t" id="maintable"><thead><tr><th style="width:18%">Tenant</th><th>Plan</th>
+      <th>Subscription</th><th class="num">Seats</th><th class="num">Price</th>
+      <th class="num">Paid until</th><th class="num">Actions</th></tr></thead><tbody>
+    ${Object.entries(TENANTS).map(([k, t]) => {
+      const st = subscriptionOf(k), p = PLANS[t.planKey];
+      const used = Object.values(USERS).filter(u => u.tenant === k && u.active).length;
+      const over = p && used > p.seats;
+      return `<tr class="${st === 'awaiting_payment' || st === 'suspended' ? 'flag' : ''}">
+        <td><b style="font-weight:500">${esc(t.name)}</b> <span class="chip">${esc(t.code)}</span></td>
+        <td>${p ? esc(p.name) : '<span class="meta">none</span>'}</td>
+        <td><span class="chip ${st === 'active' ? 'g' : st === 'suspended' ? 'r' : 'a'}">${esc(SUB_STATE[st].label)}</span>
+          <div class="meta" style="margin-top:3px">${esc(SUB_STATE[st].note)}</div></td>
+        <td class="num" style="color:${over ? 'var(--red)' : ''}">${used}/${p ? p.seats : '—'}</td>
+        <td class="num">${p ? '£' + p.price.toLocaleString('en-GB') : '—'}</td>
+        <td class="num">${t.paidUntil ? fmtDate(t.paidUntil) : '—'}</td>
+        <td class="num noprint">
+          <button class="btn btn-sm" data-changeplan="${k}">Change plan</button>
+          ${st !== 'active' ? ` <button class="btn btn-sm" data-invoice="${k}">Raise invoice</button>` : ''}</td></tr>`;
+    }).join('')}
+  </tbody></table>
+  <p class="hint" style="margin-top:9px">Changing a plan raises a fresh invoice. The tenant keeps working on the old
+    plan until the new one is paid, so nobody loses access mid-month over an admin change.</p>`;
+}
+
+function billInvoices(){
+  const rows = INVOICES.slice().sort((a, b) => a.issued < b.issued ? 1 : -1);
+  return `<div class="sec" style="margin-top:0"><div class="panel pad" style="margin-bottom:16px">
+      <b>Bank details given on every invoice</b>
+      <div class="g3" style="margin-top:11px">
+        <div><dt class="meta">Account name</dt><dd class="mn">${esc(BANK.name)}</dd></div>
+        <div><dt class="meta">Sort code / account</dt><dd class="mn">${esc(BANK.sortCode)} · ${esc(BANK.account)}</dd></div>
+        <div><dt class="meta">IBAN / SWIFT</dt><dd class="mn">${esc(BANK.iban)} · ${esc(BANK.swift)}</dd></div>
+      </div>
+      <div class="hint" style="margin-top:10px">Every invoice carries its own reference. A transfer without one has
+        to be matched by hand, which is where the delay comes from.</div></div>
+
+    <table class="t" id="maintable"><thead><tr><th>Invoice</th><th>Tenant</th><th>Plan</th>
+      <th class="num">Amount</th><th class="num">Issued</th><th class="num">Due</th>
+      <th>Reference</th><th>State</th><th class="num">Actions</th></tr></thead><tbody>
+      ${rows.map(i => {
+        const late = i.state === 'awaiting' && i.due < TODAY;
+        return `<tr class="${late ? 'flag' : ''}">
+          <td class="mn">${esc(i.no)}</td>
+          <td>${esc(TENANTS[i.tenant] ? TENANTS[i.tenant].name : i.tenant)}</td>
+          <td class="meta">${esc(PLANS[i.plan] ? PLANS[i.plan].name : i.plan)}</td>
+          <td class="num">£${i.amount.toLocaleString('en-GB')}</td>
+          <td class="num">${fmtDate(i.issued)}</td>
+          <td class="num" style="color:${late ? 'var(--red)' : ''}">${fmtDate(i.due)}${late ? ' overdue' : ''}</td>
+          <td class="mn" style="font-size:12px">${esc(i.reference)}</td>
+          <td><span class="chip ${i.state === 'paid' ? 'g' : late ? 'r' : 'a'}">${cap(i.state)}</span>
+            ${i.paid ? `<div class="meta" style="margin-top:3px">${fmtDate(i.paid)} · ${esc(i.paidBy)}</div>` : ''}</td>
+          <td class="num noprint">${i.state === 'awaiting'
+            ? `<button class="btn btn-sm btn-dark" data-paid="${i.no}">Record payment</button>` : ''}</td></tr>`;
+      }).join('')}
+    </tbody></table></div>`;
+}
+
+function planBody(){
+  const d = S.drawer.draft, probs = S.drawer.probs || [];
+  const bad = f => probs.some(x => pfield(x) === f) ? ' err' : '';
+  const msg = f => { const m = probs.find(x => pfield(x) === f); return m ? `<div class="msg" style="display:block">${esc(pmsg(m))}</div>` : ''; };
+  return `<div class="f${bad('name')}" data-f="name"><label for="c-name">Plan name</label>
+      <input type="text" id="c-name" value="${esc(d.name || '')}" placeholder="Growth">${msg('name')}</div>
+    <div class="g3" style="margin-top:15px">
+      <div class="f${bad('price')}" data-f="price"><label for="c-price">Price</label>
+        <input type="number" id="c-price" min="0" step="50" value="${esc(d.price)}">${msg('price')}</div>
+      <div class="f"><label for="c-currency">Currency</label>
+        <select id="c-currency">${['GBP','EUR','USD'].map(x => `<option ${d.currency === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="f${bad('period')}" data-f="period"><label for="c-period">Billed</label>
+        <select id="c-period">${['monthly','annual'].map(x => `<option ${d.period === x ? 'selected' : ''}>${cap(x)}</option>`).join('')}</select>${msg('period')}</div></div>
+    <div class="f${bad('seats')}" data-f="seats" style="margin-top:15px"><label for="c-seats">Seats included</label>
+      <input type="number" id="c-seats" min="1" value="${esc(d.seats)}" style="max-width:180px">${msg('seats')}</div>
+    <div class="f" style="margin-top:15px"><label for="c-note">One line about who it is for</label>
+      <input type="text" id="c-note" value="${esc(d.note || '')}" placeholder="Several functions, approvals and budgeting."></div>
+    <div class="f" style="margin-top:15px"><label for="c-features">What is included, one per line</label>
+      <textarea id="c-features" style="min-height:120px" placeholder="Up to 100 seats&#10;Unlimited business functions&#10;Approvals with role-based levels">${esc(d.features || '')}</textarea></div>
+    <div class="f" style="margin-top:15px">
+      <label class="inl"><input type="checkbox" id="c-active" ${d.active !== false ? 'checked' : ''} style="width:auto"> Offer this plan to new tenants</label></div>
+    <div class="preview" style="margin-top:15px">A tenant put on this plan is invoiced, not charged. It stays
+      <b>awaiting payment</b> until a transfer is recorded against the invoice reference.</div>`;
+}
+
+/* ===================== templates ========================================= */
+function vTemplates(){
+  $('#crumb').innerHTML = `<b>Templates</b>`;
+  const tabs = [['delivery','Delivery'], ['budget','Budget'],
+                ['drafts','Awaiting publication', templateDrafts().length]];
+  const pick = tabs.some(([k]) => k === S.tpl) ? S.tpl : 'delivery';
+  const list = pick === 'drafts' ? templateDrafts() : templatesFor(pick);
+
+  return `<div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px"><p class="eyebrow">Library</p><h1>Templates</h1>
+      <p class="sub">A delivery template positions gates and milestones as a share of a record&rsquo;s own dates, so
+      the same one fits a six month project and a two year programme. A budget template is a spending shape.
+      Everything a template creates is an ordinary record afterwards, and edited the same way.</p></div>
+      <div style="padding-top:22px;display:flex;gap:7px">
+        <button class="btn btn-sm" id="tpl-import">Import a file</button>
+      </div></div>
+
+    <div class="tabs">${tabs.map(([k, l, n]) =>
+      `<button data-tpl="${k}" class="${pick === k ? 'on' : ''}">${l}${n ? `<span class="n">${n}</span>` : ''}</button>`).join('')}</div>
+
+    ${pick === 'drafts' && !list.length
+      ? `<div class="panel"><div class="empty">Nothing waiting. Anyone can turn a record into a template from its
+          Stage gates or Budget tab; it lands here for a tenant administrator to publish.</div></div>` : ''}
+
+    <div class="tplgrid">${list.map(t => tplCard(t)).join('')}</div>
+
+    ${pick !== 'drafts' ? `<div class="sec"><div class="sechead"><h2>Where these come from</h2></div>
+      <div class="panel pad"><table class="t" style="border:0">
+        <thead><tr><th>State</th><th>What it means</th><th>Who can see it</th></tr></thead><tbody>
+        ${Object.entries(TEMPLATE_STATE).map(([k, v]) => `<tr>
+          <td><span class="chip ${k === 'published' ? 'g' : k === 'draft' ? 'a' : ''}">${esc(v.label)}</span></td>
+          <td class="meta">${esc(v.note)}</td>
+          <td class="meta">${k === 'system' ? 'Every tenant' : k === 'published' ? 'Everyone in this tenant' : 'Only whoever made it'}</td>
+        </tr>`).join('')}
+      </tbody></table></div></div>` : ''}`;
+}
+
+function tplCard(t){
+  const mine = t.createdBy === currentUser().name;
+  const canPublish = can('tenant.settings') && t.state !== 'system';
+  return `<div class="panel tplcard">
+    <div class="pad">
+      <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">
+        <h2>${esc(t.name)}</h2>
+        <span class="chip">${esc(TEMPLATE_KIND[t.kind].label)}</span>
+        <span class="chip ${t.state === 'published' ? 'g' : t.state === 'draft' ? 'a' : ''}">${esc(TEMPLATE_STATE[t.state].label)}</span>
+      </div>
+      <p style="font-size:13px;color:var(--ink-2);margin:7px 0 0;max-width:62ch">${esc(t.note)}</p>
+
+      ${t.kind === 'delivery' ? `<div class="tplbar">
+        ${(t.gates || []).map(([code, name, f]) =>
+          `<i style="left:${Math.round(f * 100)}%" title="${esc(name)} at ${Math.round(f * 100)}%"></i>`).join('')}
+        </div>
+        <div class="meta" style="margin-top:6px">${(t.gates || []).length} gates ·
+          ${(t.milestones || []).length} milestones${t.cadence ? ' · ' + t.cadence.sprint + ' day cadence' : ''}</div>`
+      : `<div class="tplspark">${(t.profile || []).map(w => {
+          const max = Math.max(...(t.profile || [1]));
+          return `<i style="height:${Math.max(6, Math.round(w / max * 100))}%" title="${w}"></i>`; }).join('')}</div>
+        <div class="meta" style="margin-top:6px">${t.months} months ·
+          ${(t.profile || []).length > PERIODS.length
+            ? '<span style="color:var(--amber)">longer than the ' + PERIODS.length + ' periods held here</span>'
+            : 'fits the periods held here'}</div>`}
+
+      <div class="meta" style="margin-top:9px">${esc(t.createdBy)} · ${fmtDate(t.createdAt)}${t.usedBy ? ' · used ' + t.usedBy + ' time' + (t.usedBy === 1 ? '' : 's') : ''}</div>
+
+      <div style="margin-top:12px;display:flex;gap:7px;flex-wrap:wrap" class="noprint">
+        <button class="btn btn-sm" data-tplexport="${t.id}">Export</button>
+        ${canPublish ? `<button class="btn btn-sm ${t.state === 'draft' ? 'btn-dark' : ''}" data-tplpub="${t.id}">${t.state === 'published' ? 'Withdraw' : 'Publish'}</button>` : ''}
+        ${(mine || can('tenant.settings')) && t.state !== 'system'
+          ? `<button class="btn btn-sm" data-tpldel="${t.id}">Remove</button>` : ''}
+      </div>
+    </div></div>`;
+}
+
+/* the strip that sits on a record's gates and budget tabs */
+function templateStrip(id, kind){
+  const e = N[id];
+  const applied = kind === 'delivery' ? e.templateId : e.budgetTemplateId;
+  const t = applied ? TEMPLATES[applied] : null;
+  const avail = templatesFor(kind);
+  if(!can('record.edit') || readOnlyNow()) return '';
+  return `<div class="preview noprint" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+    <span>${t ? `Built from the <b>${esc(t.name)}</b> template. Everything below is editable — the template only set the starting point.`
+      : kind === 'delivery'
+        ? 'No delivery template applied. One will position gates and milestones across this record\\u2019s own dates.'
+        : 'No budget template applied. One will phase the forecast across the life of this record.'}</span>
+    <span style="margin-left:auto;display:flex;gap:7px;flex-wrap:wrap">
+      <label class="tsel"><span>Apply</span><select data-applytpl="${kind}:${id}">
+        <option value="">Choose a template…</option>
+        ${avail.map(x => `<option value="${x.id}">${esc(x.name)}${x.state === 'system' ? '' : ' — ' + esc(x.createdBy)}</option>`).join('')}
+      </select></label>
+      <button class="btn btn-sm" data-savetpl="${kind}:${id}">Save this as a template</button>
+    </span></div>`;
+}
+
+function templateFromBody(){
+  const d = S.drawer.draft, probs = S.drawer.probs || [];
+  const bad = f => probs.some(x => pfield(x) === f) ? ' err' : '';
+  const msg = f => { const m = probs.find(x => pfield(x) === f); return m ? `<div class="msg" style="display:block">${esc(pmsg(m))}</div>` : ''; };
+  const e = N[d.node] || {};
+  const gates = ownGates(d.node), ms = (e.ms || []).filter(m => m[1]);
+  const fc = lines(d.node, 'forecast');
+  return `<div class="preview" style="margin-bottom:15px">Copying <b>${esc(e.name || '')}</b>.
+    ${d.kind === 'delivery'
+      ? gates.length + ' gates and ' + ms.length + ' milestones will be stored as a share of the record\\u2019s duration, not as dates, so the template fits work of any length.'
+      : fc.length + ' forecast periods will be stored as a shape, not as amounts, so it scales to any budget.'}</div>
+    <div class="f${bad('name')}" data-f="name"><label for="c-name">Name</label>
+      <input type="text" id="c-name" value="${esc(d.name || '')}" placeholder="Regulatory delivery">${msg('name')}</div>
+    <div class="f${bad('kind')}" data-f="kind" style="margin-top:15px"><label for="c-kind">Kind</label>
+      <select id="c-kind">${Object.entries(TEMPLATE_KIND).map(([k, v]) =>
+        `<option value="${k}" ${d.kind === k ? 'selected' : ''}>${esc(v.label)} — ${esc(v.note)}</option>`).join('')}</select>${msg('kind')}</div>
+    <div class="f${bad('note')}" data-f="note" style="margin-top:15px"><label for="c-note">When should someone reach for this</label>
+      <textarea id="c-note" placeholder="What Compliance expects on anything with a regulatory deadline: evidence gates before build, not after.">${esc(d.note || '')}</textarea>${msg('note')}
+      <div class="hint">This is the whole value of a library. A template nobody can tell apart from the next one does not get used.</div></div>
+    <div class="preview" style="margin-top:15px">It arrives as a <b>draft</b> that only you can see.
+      ${can('tenant.settings') ? 'You can publish it yourself from the Templates page.'
+        : 'A tenant administrator publishes it to the library.'}</div>`;
+}
+
+function templateImportBody(){
+  const d = S.drawer.draft;
+  return `<div class="preview" style="margin-bottom:15px">Paste a template exported from Meridian, or choose a
+    <span class="mn">.json</span> file. It arrives as a draft — importing never publishes.</div>
+    <div class="f"><label for="c-file">From a file</label>
+      <input type="file" id="c-file" accept=".json,application/json"></div>
+    <div class="f" style="margin-top:15px"><label for="c-text">Or paste it here</label>
+      <textarea id="c-text" style="min-height:200px;font-family:var(--mono);font-size:11.5px"
+        placeholder='{ "kind": "budget", "name": "9 months", "profile": [8, 12, 14, 14, 13, 12, 10, 9, 8] }'>${esc(d.text || '')}</textarea></div>
+    ${S.tplImportMsg ? `<div class="hint" style="margin-top:10px;color:${S.tplImportMsg.ok ? 'var(--green)' : 'var(--red)'}">${esc(S.tplImportMsg.why)}</div>` : ''}`;
+}
+
+/* ===================== quick add: business function ====================== */
+function quickFunctionBody(){
+  const d = S.drawer.draft, probs = S.drawer.probs || [];
+  const bad = f => probs.some(x => pfield(x) === f) ? ' err' : '';
+  const msg = f => { const m = probs.find(x => pfield(x) === f); return m ? `<div class="msg" style="display:block">${esc(pmsg(m))}</div>` : ''; };
+  return `<div class="preview" style="margin-bottom:15px">Creating a function here adds it to the tenant properly —
+    with its owner and its portfolio — and selects it on the form you were filling in. You do not lose what you had typed.</div>
+    <div class="g2">
+      <div class="f${bad('name')}" data-f="name"><label for="c-name">Name</label>
+        <input type="text" id="c-name" value="${esc(d.name || '')}" placeholder="Service design">${msg('name')}</div>
+      <div class="f${bad('code')}" data-f="code"><label for="c-code">Code</label>
+        <input type="text" id="c-code" class="mn" value="${esc(d.code || 'OU-')}" placeholder="OU-SVD">${msg('code')}</div></div>
+    <div class="g2" style="margin-top:15px">
+      <div class="f${bad('kind')}" data-f="kind"><label for="c-kind">Kind</label>
+        <select id="c-kind"><option value="">Choose</option>
+          ${[['department','Department'],['function','Capability function'],['business_area','Business area']].map(([k, l]) =>
+            `<option value="${k}" ${d.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${msg('kind')}</div>
+      <div class="f${bad('head')}" data-f="head"><label for="c-head">Owner</label>
+        <select id="c-head"><option value="">Choose</option>
+          ${Object.entries(tPEOPLE()).map(([k, v]) => `<option value="${k}" ${d.head === k ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>${msg('head')}</div></div>
+    <div class="f${bad('purpose')}" data-f="purpose" style="margin-top:15px"><label for="c-purpose">What it is for</label>
+      <textarea id="c-purpose" style="min-height:56px">${esc(d.purpose || '')}</textarea>${msg('purpose')}</div>`;
+}
+
+/* ===================== multi-add: team members =========================== */
+function teamAddBody(){
+  const d = S.drawer.draft;
+  const e = N[d.node] || {team:[], needs:[]};
+  const taken = new Set((e.team || []).map(t => t.p));
+  const wanted = new Set(e.needs || []);
+  const people = Object.entries(tPEOPLE()).filter(([k]) => !taken.has(k))
+    .sort((a, b) => (wanted.has(b[1].disc) - wanted.has(a[1].disc))
+      || ((PEOPLE[b[0]].cap - personLoad(b[0])) - (PEOPLE[a[0]].cap - personLoad(a[0]))));
+  const chosen = d.picks || {};
+  const n = Object.keys(chosen).length;
+  const totalDays = Object.values(chosen).reduce((s, x) => s + (+x.alloc || 0), 0);
+
+  return `<div class="preview" style="margin-bottom:15px">Tick everyone you want on this record. People whose
+    discipline it says it needs are listed first, then whoever has most left. You can set the role and the days each
+    before saving, and change both afterwards.</div>
+    <div class="f"><label>Who</label>
+      <div class="teampick">
+        ${people.map(([k, p]) => {
+          const on = !!chosen[k];
+          const free = p.cap - personLoad(k);
+          const need = wanted.has(p.disc);
+          return `<div class="tprow ${on ? 'on' : ''}">
+            <label class="tpwho"><input type="checkbox" data-tpick="${k}" ${on ? 'checked' : ''}>
+              <span><b>${esc(p.name)}</b>
+                <em>${esc((DISCIPLINES[p.disc] || {}).name || p.disc)}${need ? ' · needed here' : ''} · ${free} of ${p.cap} days free</em></span></label>
+            ${on ? `<input type="text" class="tprole" data-trole="${k}" value="${esc(chosen[k].role)}" placeholder="Role on this record">
+              <input type="number" class="tpalloc" data-talloc="${k}" min="0.5" max="5" step="0.5" value="${esc(chosen[k].alloc)}">
+              <span class="meta" style="width:74px">${(+chosen[k].alloc || 0) > free
+                ? '<span style="color:var(--red)">over by ' + (Math.round(((+chosen[k].alloc) - free) * 10) / 10) + 'd</span>'
+                : 'leaves ' + (Math.round((free - (+chosen[k].alloc || 0)) * 10) / 10) + 'd'}</span>` : ''}
+          </div>`;
+        }).join('') || '<div class="empty">Everyone in this tenant is already on this record.</div>'}
+      </div>
+      <div class="hint">${n ? '<b>' + n + ' selected</b>, ' + totalDays + ' days a week between them.' : 'Nobody selected yet.'}</div></div>
+    ${Object.entries(chosen).filter(([k, v]) => (+v.alloc || 0) > (PEOPLE[k].cap - personLoad(k))).length
+      ? `<div class="preview" style="margin-top:14px;border-left:3px solid var(--red)">
+          Somebody is over their capacity. You can still save it — people are over-committed in real life — but it
+          will show on the team tab and in the resource mix.</div>` : ''}`;
+}
+
 /* ===================== router =========================================== */
 /* The filter opens on the signed-in user's own business function, because that
    is what they came to look at. It is a default, not a lock: clearing it holds
@@ -5834,7 +7003,47 @@ function applyFunctionDefault(){
   S.f.org = myFunction() || '';
 }
 
+/* Where you are, as opposed to what you just did. Arriving somewhere new
+   scrolls to the top; ticking a checkbox, changing a filter or running a bulk
+   action leaves you exactly where you were. Losing your place halfway down a
+   list because you selected a row is maddening. */
+const placeKey = () => [S.view, S.rec, S.pf, S.type, S.tab, S.raidTab, S.appr, S.settings, S.report].join('|');
+let lastPlace = null;
+
+/* Re-rendering replaces the DOM, so anything focused is lost. Put it back. */
+function focusKey(){
+  const a = document.activeElement;
+  if(!a || a === document.body) return null;
+  if(a.id) return {by:'id', v:a.id, pos:a.selectionStart};
+  if(a.dataset && a.dataset.sel) return {by:'sel', v:a.dataset.sel};
+  if(a.dataset && a.dataset.bulk) return {by:'bulk', v:a.dataset.bulk};
+  return null;
+}
+function restoreFocus(k){
+  if(!k) return;
+  const sel = k.by === 'id' ? '#' + k.v : '[data-' + k.by + '="' + k.v + '"]';
+  let el = null;
+  try { el = document.querySelector(sel); } catch(e){ return; }
+  if(!el || el === document.activeElement) return;
+  try {
+    el.focus();
+    if(k.pos != null && el.setSelectionRange) el.setSelectionRange(k.pos, k.pos);
+  } catch(e){ /* not focusable any more */ }
+}
+
 function render(){
+  if(!isSignedIn()){
+    document.body.classList.add('nochrome');
+    $('#view').innerHTML = S.si.byeName ? vSignedOut() : vSignIn();
+    const f = $('#si-email'); if(f && !S.si.byeName) f.focus();
+    return;
+  }
+  document.body.classList.remove('nochrome');
+  const place = placeKey();
+  const navigated = place !== lastPlace;
+  const y = navigated ? 0 : (window.scrollY || window.pageYOffset || 0);
+  const focused = navigated ? null : focusKey();
+
   applyFunctionDefault();
   renderNav(); renderFilters();
   $('#idwrap').innerHTML = troubleshootBar() + identityBar();
@@ -5845,7 +7054,9 @@ function render(){
   if(!can('record.view') && ['dash','module','pf','ref','new'].indexOf(S.view) >= 0){
     S.view = can('platform.tenants') ? 'platform' : 'profile'; S.rec = null; S.pf = null;
   }
-  const html = S.rec ? vRecord()
+  const html = S.rec ? (canRead(S.rec) ? vRecord() : restrictedPanel(S.rec))
+    : S.view==='templates'? vTemplates()
+    : S.view==='billing'  ? vBilling()
     : S.view==='setup'    ? vSetup()
     : S.view==='functions'? vFunctions()
     : S.view==='integrations' ? vIntegrations()
@@ -5861,7 +7072,9 @@ function render(){
     :                   vModule();
   $('#view').innerHTML = html;
   requestAnimationFrame(()=> $$('#view [data-w]').forEach(n=>n.style.width = n.dataset.w+'%'));
-  window.scrollTo({top:0});
+  window.scrollTo({top:y});
+  restoreFocus(focused);
+  lastPlace = place;
 }
 
 document.addEventListener('click', ev => {
@@ -5882,6 +7095,97 @@ document.addEventListener('click', ev => {
   if(rm){ const [nid,pid] = rm.dataset.rmteam.split(':');
     const nm = (PEOPLE[pid]||{}).name || pid;
     removeTeamMember(nid, pid); render(); toast(`<b>${esc(nm)}</b> taken off this team.`); return; }
+  const tt = ev.target.closest('[data-tpl]');
+  if(tt){ S.tpl = tt.dataset.tpl; render(); return; }
+  const tpb = ev.target.closest('[data-tplpub]');
+  if(tpb){ const r = publishTemplate(tpb.dataset.tplpub); render();
+    toast(r.ok ? `<b>${esc(TEMPLATES[tpb.dataset.tplpub].name)}</b> ${r.state === 'published' ? 'published to the library' : 'withdrawn to draft'}.` : esc(r.why));
+    return; }
+  const tpd = ev.target.closest('[data-tpldel]');
+  if(tpd){ const nm = (TEMPLATES[tpd.dataset.tpldel] || {}).name;
+    if(deleteTemplate(tpd.dataset.tpldel)){ render(); toast(`<b>${esc(nm)}</b> removed.`); }
+    return; }
+  const tpe = ev.target.closest('[data-tplexport]');
+  if(tpe){ const json = exportTemplate(tpe.dataset.tplexport);
+    downloadFile((TEMPLATES[tpe.dataset.tplexport].name || 'template').replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.json',
+      json, 'application/json');
+    toast('Template exported. It can be imported into any tenant.'); return; }
+  if(ev.target.closest('#tpl-import')){
+    S.tplImportMsg = null;
+    S.drawer = {mode:'tplimport', probs:[], draft:{text:''}};
+    $('#dwt').textContent = 'Import a template'; $('#dws').textContent = 'Arrives as a draft';
+    $('#dwsave').textContent = 'Import'; $('#dwn').textContent = '';
+    drawBody(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); return; }
+  const sv = ev.target.closest('[data-savetpl]');
+  if(sv){ const [kind, node] = sv.dataset.savetpl.split(':');
+    S.drawer = {mode:'tplfrom', probs:[], draft:{node, kind, name:'', note:''}};
+    $('#dwt').textContent = 'Save as a template'; $('#dws').textContent = N[node].name;
+    $('#dwsave').textContent = 'Save as draft'; $('#dwn').textContent = '';
+    drawBody(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); return; }
+  const tam = ev.target.closest('[data-teamadd]');
+  if(tam){ S.drawer = {mode:'teamadd', probs:[], draft:{node:tam.dataset.teamadd, picks:{}}};
+    $('#dwt').textContent = 'Add team members'; $('#dws').textContent = N[tam.dataset.teamadd].name;
+    $('#dwsave').textContent = 'Add them'; $('#dwn').textContent = '';
+    drawBody(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); return; }
+  if(ev.target.closest('#nd-quickfn')){
+    S.drawer = {mode:'quickfn', probs:[], draft:{name:'', code:'OU-', kind:'', head:'', purpose:'', costCentre:'', withPortfolio:true}};
+    $('#dwt').textContent = 'New business function'; $('#dws').textContent = 'Added to the tenant, then selected here';
+    $('#dwsave').textContent = 'Create and select'; $('#dwn').textContent = '';
+    drawBody(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); return; }
+  const pick = ev.target.closest('[data-usepick]');
+  if(pick){ S.si.email = pick.dataset.usepick; S.si.pass = DEMO_PASSWORD; render();
+    const p = $('#si-pass'); if(p) p.focus(); return; }
+  if(ev.target.closest('#si-go')){
+    ev.preventDefault();
+    const r = signIn(S.si.email, S.si.pass);
+    if(!r.ok){ AUTH.lastError = r.why; render(); return; }
+    S.si = {email:'', pass:'', byeName:null};
+    S.rec = null; S.pf = null; S.fnDefaultFor = null;
+    S.view = can('record.view') ? 'dash' : can('platform.tenants') ? 'platform' : 'profile';
+    lastPlace = null; render();
+    toast(`Signed in as <b>${esc(currentUser().name)}</b>, ${esc(ROLES[actingRole()].label.toLowerCase())}.`);
+    return; }
+  if(ev.target.closest('#si-again')){ S.si = {email:'', pass:'', byeName:null}; AUTH.lastError = null; render(); return; }
+  if(ev.target.closest('#sign-out')){
+    const who = signOut();
+    S.si = {email:'', pass:'', byeName:who};
+    S.rec = null; S.pf = null; lastPlace = null; render(); return; }
+  const ask = ev.target.closest('[data-askaccess]');
+  if(ask){ const nid = ask.dataset.askaccess;
+    const probs = validateAccessRequest({node:nid, reason:S.arReason});
+    if(probs.length){ toast('<b>Cannot send.</b> ' + esc(pmsg(probs[0]))); return; }
+    requestAccess({node:nid, reason:S.arReason});
+    S.arReason = ''; render();
+    toast('Request sent to whoever owns that business function.'); return; }
+  const bl = ev.target.closest('[data-billing]');
+  if(bl){ S.billing = bl.dataset.billing; render(); return; }
+  const ep = ev.target.closest('[data-editplan]');
+  if(ep){ const k = ep.dataset.editplan, p = PLANS[k];
+    S.drawer = {mode:'plan', key:k, probs:[], draft:Object.assign({}, p, {features:(p.features || []).join('\n')})};
+    $('#dwt').textContent = 'Edit plan'; $('#dws').textContent = p.name;
+    $('#dwsave').textContent = 'Save plan'; $('#dwn').textContent = '';
+    drawBody(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); return; }
+  const tp = ev.target.closest('[data-toggleplan]');
+  if(tp){ const k = tp.dataset.toggleplan; PLANS[k].active = !PLANS[k].active;
+    logAudit(PLANS[k].active ? 'Plan reinstated' : 'Plan retired', PLANS[k].name); render();
+    toast(`<b>${esc(PLANS[k].name)}</b> ${PLANS[k].active ? 'is offered again' : 'retired — existing tenants keep it'}.`); return; }
+  const iv = ev.target.closest('[data-invoice]');
+  if(iv){ const t = iv.dataset.invoice, k = TENANTS[t].planKey || 'growth';
+    const inv = raiseInvoice(t, k); render();
+    toast(`<b>${esc(inv.no)}</b> raised to ${esc(TENANTS[t].name)}, reference <b>${esc(inv.reference)}</b>.`); return; }
+  const cp = ev.target.closest('[data-changeplan]');
+  if(cp){ const t = cp.dataset.changeplan;
+    const order = PLAN_ORDER.filter(k => PLANS[k].active);
+    const cur = order.indexOf(TENANTS[t].planKey);
+    const next = order[(cur + 1) % order.length];
+    const inv = raiseInvoice(t, next); render();
+    toast(`${esc(TENANTS[t].name)} moved to <b>${esc(PLANS[next].name)}</b>. ${esc(inv.no)} raised — activates on payment.`);
+    return; }
+  const pd = ev.target.closest('[data-paid]');
+  if(pd){ const r = recordPayment(pd.dataset.paid, 'Bank transfer matched by reference.');
+    render();
+    toast(r.ok ? `Payment recorded. <b>${esc(TENANTS[r.invoice.tenant].name)}</b> is active.` : esc(r.why));
+    return; }
   if(ev.target.closest('#co-edit')){
     S.drawer = {mode:'company', probs:[], draft:Object.assign({}, companyOf(activeTenant()) || {})};
     $('#dwt').textContent = 'Company details'; $('#dws').textContent = TENANTS[activeTenant()].name;
@@ -6008,13 +7312,29 @@ document.addEventListener('input', ev => {
   const t = ev.target;
   if(t.id && t.id.indexOf('nd-')===0 && S.nd){ S.nd[t.id.slice(3)] = t.type==='checkbox' ? t.checked : t.value; ndSide(); return; }
   if(t.dataset && t.dataset.nm != null && S.nd){ S.nd.ms[+t.dataset.nm][+t.dataset.k] = t.value; return; }
+  if(t.dataset && t.dataset.tpick && S.drawer && S.drawer.mode === 'teamadd'){
+    const k = t.dataset.tpick, p = S.drawer.draft.picks;
+    if(t.checked){ const per = PEOPLE[k];
+      p[k] = {role:(DISCIPLINES[per.disc] || {}).name || '', alloc:1}; }
+    else delete p[k];
+    drawBody(); return; }
+  if(t.dataset && t.dataset.trole && S.drawer){ S.drawer.draft.picks[t.dataset.trole].role = t.value; return; }
+  if(t.dataset && t.dataset.talloc && S.drawer){ S.drawer.draft.picks[t.dataset.talloc].alloc = t.value; drawBody(); return; }
+  if(t.id === 'c-text' && S.drawer && S.drawer.mode === 'tplimport'){ S.drawer.draft.text = t.value; return; }
+  if(t.id && t.id.indexOf('c-') === 0 && S.drawer && ['tplfrom','quickfn'].indexOf(S.drawer.mode) >= 0){
+    S.drawer.draft[t.id.slice(2)] = t.type === 'checkbox' ? t.checked : t.value; return; }
+  if(t.id === 'si-email'){ S.si.email = t.value; return; }
+  if(t.id === 'si-pass'){ S.si.pass = t.value; return; }
+  if(t.id === 'si-remember'){ AUTH.remember = t.checked; return; }
+  if(t.id === 'ar-reason'){ S.arReason = t.value; return; }
+  if(t.id && t.id.indexOf('c-') === 0 && S.drawer && S.drawer.mode === 'plan'){
+    S.drawer.draft[t.id.slice(2)] = t.type === 'checkbox' ? t.checked : t.value; return; }
   if(t.id === 'c-text' && S.drawer && S.drawer.mode === 'comment'){ S.drawer.text = t.value; return; }
   if(t.id && t.id.indexOf('c-')===0 && S.drawer && (S.drawer.mode==='company' || S.drawer.mode==='connector')){
     S.drawer.draft[t.id.slice(2)] = t.type==='checkbox' ? t.checked : t.value; return; }
   if(t.id && t.id.indexOf('c-')===0 && S.drawer && S.drawer.mode==='create'){
     S.drawer.draft[t.id.slice(2)] = t.type==='checkbox' ? t.checked : t.value; return; }
-  if(t.id==='f-q'){ const p = t.selectionStart; S.f.q = t.value; render();
-    const back = $('#f-q'); if(back){ back.focus(); try{ back.setSelectionRange(p,p); }catch(_){} } return; }
+  if(t.id === 'f-q'){ S.f.q = t.value; render(); return; }
   if(t.dataset && t.dataset.ms != null && S.drawer){ S.drawer.patch.msActual[t.dataset.ms] = t.value; drawBody(); return; }
   if(t.id && t.id.indexOf('u-')===0 && S.drawer){
     const k = t.id.slice(2);
@@ -6036,6 +7356,22 @@ document.addEventListener('change', ev => {
     S.sel = []; render();
     toast(`<b>${r.done.length}</b> updated${r.skipped.length ? `, ${r.skipped.length} skipped — ${esc(r.skipped[0][1])}` : ''}.`);
     return; }
+  const ap2 = t.dataset && t.dataset.applytpl;
+  if(ap2){ const [kind, node] = ap2.split(':');
+    if(!t.value) return;
+    const r = kind === 'delivery' ? applyDeliveryTemplate(node, t.value) : applyBudgetTemplate(node, t.value);
+    render();
+    if(!r.ok){ toast('<b>Cannot apply.</b> ' + esc(r.why)); return; }
+    toast(kind === 'delivery'
+      ? `Applied — ${r.gates} gates and ${r.milestones} milestones placed across its dates${r.removed ? ', ' + r.removed + ' replaced' : ''}.`
+      : `Applied — ${money(r.placed)} phased over ${r.lines} periods${r.truncated ? '. ' + r.truncated + ' later months did not fit the periods held here' : ''}.`);
+    return; }
+  if(t.id && t.id.indexOf('c-') === 0 && S.drawer && ['tplfrom','quickfn'].indexOf(S.drawer.mode) >= 0){
+    S.drawer.draft[t.id.slice(2)] = t.type === 'checkbox' ? t.checked : t.value; drawBody(); return; }
+  if(t.id === 'c-file' && S.drawer && S.drawer.mode === 'tplimport' && t.files && t.files[0]){
+    const fr = new FileReader();
+    fr.onload = () => { S.drawer.draft.text = String(fr.result || ''); drawBody(); };
+    fr.readAsText(t.files[0]); return; }
   if(t.id === 'tenant-sel'){ SESSION.tenantOverride = t.value; S.rec = null; S.pf = null; render(); return; }
   if(t.id === 'user-sel'){ SESSION.user = t.value; SESSION.impersonating = null;
     S.rec = null; S.pf = null; S.view = can('record.view') ? 'dash' : can('platform.tenants') ? 'platform' : 'profile';
@@ -6068,6 +7404,49 @@ $('#dwcancel').addEventListener('click', closeDrawer);
 $('#scrim').addEventListener('click', closeDrawer);
 document.addEventListener('keydown', ev => { if(ev.key==='Escape' && S.drawer) closeDrawer(); });
 $('#dwsave').addEventListener('click', () => {
+  if(S.drawer && S.drawer.mode === 'tplfrom'){
+    const probs = validateTemplateFrom(S.drawer.draft);
+    S.drawer.probs = probs;
+    if(probs.length){ $('#dwn').textContent = pmsg(probs[0]); drawBody(); return; }
+    const id = templateFromRecord(S.drawer.draft);
+    closeDrawer(); render();
+    toast(`<b>${esc(TEMPLATES[id].name)}</b> saved as a draft template.${can('tenant.settings') ? ' Publish it from Templates.' : ' A tenant administrator can publish it.'}`);
+    return; }
+  if(S.drawer && S.drawer.mode === 'tplimport'){
+    const r = importTemplate(S.drawer.draft.text || '');
+    if(!r.ok){ S.tplImportMsg = r; drawBody(); $('#dwn').textContent = r.why; return; }
+    S.tplImportMsg = null; closeDrawer(); S.view = 'templates'; S.tpl = 'drafts'; render();
+    toast(`Imported <b>${esc(r.name)}</b> as a draft${r.renamed ? ' — renamed, the original name was taken' : ''}.`);
+    return; }
+  if(S.drawer && S.drawer.mode === 'quickfn'){
+    const probs = validateFunction(S.drawer.draft);
+    S.drawer.probs = probs;
+    if(probs.length){ $('#dwn').textContent = pmsg(probs[0]); drawBody(); return; }
+    const code = createFunction(S.drawer.draft);
+    if(S.nd) S.nd.owner = code;
+    closeDrawer(); render();
+    toast(`<b>${esc(ORG[code].name)}</b> created and selected. Its portfolio was created too.`);
+    return; }
+  if(S.drawer && S.drawer.mode === 'teamadd'){
+    const {node, picks} = S.drawer.draft;
+    const chosen = Object.entries(picks || {});
+    if(!chosen.length){ $('#dwn').textContent = 'Nobody selected.'; return; }
+    const bad = chosen.filter(([k, v]) => !String(v.role || '').trim() || !(+v.alloc > 0));
+    if(bad.length){ $('#dwn').textContent = 'Each person needs a role and days a week.'; return; }
+    chosen.forEach(([k, v]) => {
+      N[node].team = N[node].team || [];
+      N[node].team.push({p:k, role:String(v.role).trim(), alloc:+v.alloc});
+    });
+    logAudit('Team members added', chosen.length + ' onto ' + N[node].name);
+    closeDrawer(); render();
+    toast(`<b>${chosen.length}</b> added to the team.`);
+    return; }
+  if(S.drawer && S.drawer.mode === 'plan'){
+    const probs = validatePlan(S.drawer.draft, S.drawer.key);
+    S.drawer.probs = probs;
+    if(probs.length){ $('#dwn').textContent = pmsg(probs[0]); drawBody(); return; }
+    savePlan(S.drawer.key, S.drawer.draft);
+    closeDrawer(); render(); toast('Plan saved.'); return; }
   if(S.drawer && S.drawer.mode === 'company'){
     const probs = validateCompany(S.drawer.draft);
     S.drawer.probs = probs;

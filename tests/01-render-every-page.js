@@ -1,5 +1,6 @@
 const H = require('./harness');
 const R = H.loadApp(`S,N,PORTFOLIOS,tN,tPORTFOLIOS,MODULES,vDash,vModule,vPortfolios,vRef,vRecord,openUpdate,validateUpdate,withPatch, applyUpdate,scorecard,portfolioScorecard,computedHealth,progress,exportCSV,toCSV`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
 const g=(n,fn)=>{ try{ const h=fn(); t(n,typeof h==='string'&&h.length>50); }catch(e){F++;console.log('  FAIL',n,'—',e.message);} };

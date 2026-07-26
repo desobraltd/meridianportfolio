@@ -1,5 +1,6 @@
 const H = require('./harness');
 const R = H.loadApp(`S,N,LEVEL,MODULES,PORTFOLIOS,PEOPLE,DISCIPLINES,gantt,msMarks,pfIndexDash,teamPanel, vNewNode,blankNode,vRecord,vPortfolios,printDoc,prRecord,prPortfolio,prList,openCreate,createBody, resourceMix,teamDays,personLoad`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
 
@@ -48,7 +49,7 @@ t('shows load against capacity', /\d+\/\d+/.test(tp));
 t('shows capability coverage', tp.includes('Capabilities on this record'));
 t('derives the mix from the team', tp.includes('cannot disagree with the team'));
 t('tab appears on the record', R.vRecord().includes('data-tab="team"'));
-t('add-member button present', R.vRecord().includes('data-new="teamMember'));
+t('add-members button present', R.vRecord().includes('data-teamadd'));
 const gapPanel = R.teamPanel('PJ-FRAUD');
 t('unfilled capability called out', gapPanel.includes('nobody against it'));
 R.openCreate('teamMember','PJ-KYC');

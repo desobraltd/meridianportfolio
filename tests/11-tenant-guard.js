@@ -1,5 +1,6 @@
 const H = require('./harness');
 const R = H.loadApp(`S,SESSION,N,render,can,activeTenant,inTenant,currentUser`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
 console.log('--- cross-tenant guard ---');

@@ -1,9 +1,10 @@
 const H = require('./harness');
-const R = H.loadApp(`S,SESSION,N,TENANTS,ORG,PEOPLE,INTEGRATIONS,CONNECTORS,vSetup,vFunctions,vIntegrations, companyBody,functionBody,connectorBody,vNewNode,blankNode,vRecord,render,renderNav, setupProgress,businessFunctions,goalsOfFunction,functionOf,companyOf,companyComplete, validateCompany,saveCompany,validateFunction,createFunction,validateNode,createNode, connector,connectorsFor,validateConnector,saveConnector,runConnector,testConnector, activeTenant,can,ownerHint,CREATE`);
+const R = H.loadApp(`AUTH,S,SESSION,N,TENANTS,ORG,PEOPLE,INTEGRATIONS,CONNECTORS,vSetup,vFunctions,vIntegrations, companyBody,functionBody,connectorBody,vNewNode,blankNode,vRecord,render,renderNav, setupProgress,businessFunctions,goalsOfFunction,functionOf,companyOf,companyComplete, validateCompany,saveCompany,validateFunction,createFunction,validateNode,createNode, connector,connectorsFor,validateConnector,saveConnector,runConnector,testConnector, activeTenant,can,ownerHint,CREATE`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
 const g=(n,fn)=>{ try{ const h=fn(); t(n,typeof h==='string'&&h.length>200); }catch(e){F++;console.log('  FAIL',n,'—',e.message);} };
-const as=u=>{ R.SESSION.user=u; R.SESSION.impersonating=null; };
+const as=u=>{ R.SESSION.user=u; R.SESSION.impersonating=null; R.AUTH.signedIn=true; };
 as('u1'); R.SESSION.tenantOverride='T1';
 
 console.log('--- onboarding ---');

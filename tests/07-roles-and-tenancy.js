@@ -1,9 +1,10 @@
 const H = require('./harness');
-const R = H.loadApp(`S,SESSION,N,USERS,TENANTS,ROLES,ROLE_ORDER,CAPS,AUDIT,MODULES, vProfile,vSettings,vAccess,vPlatform,identityBar,renderNav,render,vDash,vModule,vPortfolios,vRef, can,canEdit,actingRole,activeTenant,currentUser,isPlatform,outranks,tN,tORG,tPEOPLE,tPORTFOLIOS, nodesOfType,tenantStats,startImpersonation,stopImpersonation,setUserRole,setTenantActive, validateUser,createUser,validateTenant,createTenant,openCreate,createBody,CREATE`);
+const R = H.loadApp(`AUTH,S,SESSION,N,USERS,TENANTS,ROLES,ROLE_ORDER,CAPS,AUDIT,MODULES, vProfile,vSettings,vAccess,vPlatform,identityBar,renderNav,render,vDash,vModule,vPortfolios,vRef, can,canEdit,actingRole,activeTenant,currentUser,isPlatform,outranks,tN,tORG,tPEOPLE,tPORTFOLIOS, nodesOfType,tenantStats,startImpersonation,stopImpersonation,setUserRole,setTenantActive, validateUser,createUser,validateTenant,createTenant,openCreate,createBody,CREATE`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
 const g=(n,fn)=>{ try{ const h=fn(); t(n,typeof h==='string'&&h.length>200); }catch(e){F++;console.log('  FAIL',n,'—',e.message);} };
-const as=(u)=>{ R.SESSION.user=u; R.SESSION.impersonating=null; };
+const as=(u)=>{ R.SESSION.user=u; R.SESSION.impersonating=null; R.AUTH.signedIn=true; };
 
 console.log('--- the four roles ---');
 R.ROLE_ORDER.forEach((r,i)=>t('  '+R.ROLES[r].label+' ranks '+i, R.ROLES[r].rank===i));

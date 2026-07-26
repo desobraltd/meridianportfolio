@@ -1,5 +1,6 @@
 const H = require('./harness');
 const R = H.loadApp(`S,N,PORTFOLIOS,GATES,INITIATIVE_KIND,MODULES,gatePanel,commentPanel,commentBody,openComment, donut,hbars,trend,dashPanel,vModule,vRecord,vPortfolios,vDash,raidPanel,changePanel,listTable, rollUpDraft,ownGates,gatesFor,gateHealth,openCreate,createBody,CREATE,saveComment,commentFor,blankNode,vNewNode,prRecord`);
+H.signInAs(R);
 
 let F=0; const t=(n,ok,x='')=>{ if(!ok)F++; console.log((ok?'  ok  ':'  FAIL'),n,x); };
 

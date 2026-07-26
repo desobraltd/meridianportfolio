@@ -1480,6 +1480,7 @@ const APPROVAL_TYPE = {
   budget:    {label:'Budget envelope',  note:'Setting or moving a top-down envelope'},
   budgetline:{label:'Budget line',      note:'A forecast or actual entered against a period'},
   plan:      {label:'Portfolio plan',   note:'The annual plan for a whole portfolio'},
+  access:    {label:'Access request',   note:'Someone outside the function asking to read a record'},
 };
 
 /* The level is derived from the request. Thresholds are tenant settings so a
@@ -1489,6 +1490,7 @@ function requiredLevel(type, ref, amount, days){
   const big = (t.settings.approveBoard || 1000);      // £k
   const mid = (t.settings.approvePortfolio || 250);   // £k
   const e = N[ref];
+  if(type === 'access') return 'portfolio';
   if(type === 'plan') return 'board';
   if(type === 'budget') return (+amount || 0) >= big ? 'board' : 'portfolio';
   if(type === 'budgetline') return (+amount || 0) >= mid ? 'portfolio' : 'lead';
@@ -1585,6 +1587,7 @@ function decideApproval(id, state, note){
    the thing it was approving. */
 function applyApproval(a){
   if(a.state !== 'approved') return;
+  if(a.type === 'access'){ grantFromApproval(a); return; }
   if(a.type === 'record' && N[a.node]) N[a.node].lifecycle = 'approved';
   if(a.type === 'gate'){
     const g = GATES.find(x => x.id === a.ref);
@@ -1941,6 +1944,531 @@ function testConnector(d){
 }
 
 /* =============================================================================
+   Authentication.
+
+   There is no server, so this is not real authentication and the code says so
+   rather than pretending. What it does model faithfully is the shape: you are
+   signed out until you sign in, an account can be locked out, and signing out
+   clears the session rather than just hiding the chrome.
+   ============================================================================= */
+
+const DEMO_PASSWORD = 'meridian';          // every seeded account, deliberately obvious
+let AUTH = {signedIn:false, attempts:{}, lastError:null, remember:false};
+
+function findAccount(email){
+  const k = Object.keys(USERS).find(k => USERS[k].email.toLowerCase() === String(email || '').trim().toLowerCase());
+  return k ? {id:k, user:USERS[k]} : null;
+}
+function signIn(email, password){
+  const found = findAccount(email);
+  const key = String(email || '').trim().toLowerCase();
+  const tries = AUTH.attempts[key] || 0;
+  if(tries >= 5) return {ok:false, why:'Too many attempts. This account is locked for now.'};
+  if(!found || password !== DEMO_PASSWORD){
+    AUTH.attempts[key] = tries + 1;
+    const left = 5 - AUTH.attempts[key];
+    return {ok:false, why:'We do not recognise that email and password together.'
+      + (left <= 2 && left > 0 ? ' ' + left + ' attempt' + (left === 1 ? '' : 's') + ' left.' : '')};
+  }
+  if(!found.user.active) return {ok:false, why:'That account has been deactivated. Ask an administrator.'};
+  if(found.user.tenant && TENANTS[found.user.tenant] && !TENANTS[found.user.tenant].active)
+    return {ok:false, why:'That tenant is suspended. Ask your administrator.'};
+  AUTH.attempts[key] = 0;
+  AUTH.signedIn = true;
+  AUTH.lastError = null;
+  SESSION.user = found.id;
+  SESSION.impersonating = null;
+  SESSION.tenantOverride = found.user.tenant || 'T1';
+  found.user.last = TODAY;
+  logAudit('Signed in', found.user.name);
+  return {ok:true, id:found.id};
+}
+function signOut(){
+  const who = currentUser().name;
+  if(typeof TROUBLESHOOT !== 'undefined' && TROUBLESHOOT) endTroubleshoot();
+  SESSION.impersonating = null;
+  AUTH.signedIn = false;
+  logAudit('Signed out', who);
+  return who;
+}
+const isSignedIn = () => AUTH.signedIn;
+
+/* =============================================================================
+   Function-scoped access.
+
+   A tenant user works inside the business function they belong to. Everything
+   else in the tenant is visible as a line — its name, its function, who owns
+   it — but not readable, and they can ask for it.
+
+   Showing that something exists is deliberate. Hiding it entirely produces
+   duplicated work and the sense that the tool is keeping secrets; showing the
+   line and nothing else tells someone exactly who to ask.
+   ============================================================================= */
+
+let GRANTS = [];   // {node, person, by, at}
+const hasGrant = (id, person) => GRANTS.some(g => g.node === id && g.person === person);
+
+/** 'full' or 'restricted' */
+function accessTo(id){
+  if(!N[id] && !PORTFOLIOS[id]) return 'restricted';
+  if(actingRole() === 'tenant_admin' || actingRole() === 'super_admin') return 'full';
+  if(!can('record.view')) return 'restricted';
+  const me = currentUser().person;
+  const mine = myFunction();
+  if(!mine) return 'full';                       // platform accounts are not function-scoped
+  if(PORTFOLIOS[id]) return PORTFOLIOS[id].org === mine ? 'full' : 'restricted';
+  if(matchesFunction(id, mine)) return 'full';
+  if(me && (N[id].lead === me || (N[id].team || []).some(t => t.p === me))) return 'full';
+  if(me && hasGrant(id, me)) return 'full';
+  return 'restricted';
+}
+const canRead = id => accessTo(id) === 'full';
+
+/** Does this record actually touch my function, or is it simply elsewhere?
+    Something that shares a goal, or sits either side of a dependency, is the
+    case worth surfacing — that is work cutting across the organisation. */
+function crossesMyFunction(id){
+  const mine = myFunction();
+  if(!mine || !N[id]) return false;
+  if(matchesFunction(id, mine)) return false;
+  const myIds = Object.values(N).filter(x => (x.tenant || 'T1') === activeTenant() && matchesFunction(x.id, mine))
+                                .map(x => x.id);
+  if(myIds.some(m => ancestors(m).indexOf(id) >= 0 || ancestors(id).indexOf(m) >= 0)) return true;
+  if(DEPS.some(d => (d.from === id && myIds.indexOf(d.to) >= 0) || (d.to === id && myIds.indexOf(d.from) >= 0))) return true;
+  const host = hostProgramme(id);
+  if(host && myIds.indexOf(host) >= 0) return true;
+  return false;
+}
+function crossFunctionWork(){
+  return Object.values(N).filter(x => (x.tenant || 'T1') === activeTenant() && crossesMyFunction(x.id));
+}
+/** counts for a "there is more here" note, without leaking anything */
+function outsideMyFunction(){
+  const all = Object.values(N).filter(x => (x.tenant || 'T1') === activeTenant());
+  return {total:all.length, mine:all.filter(x => canRead(x.id)).length,
+          crossing:all.filter(x => crossesMyFunction(x.id)).length};
+}
+
+function validateAccessRequest(d){
+  const p = [];
+  if(!d.node || !N[d.node]) p.push('node|Choose the record.');
+  else if(canRead(d.node)) p.push('node|You can already read that one.');
+  if((d.reason || '').trim().length < 10)
+    p.push('reason|Say why you need it. Whoever owns it has to weigh that up.');
+  return p;
+}
+function requestAccess(d){
+  const fn = functionOf(d.node) || (N[d.node] || {}).owner;
+  const pf = fn ? portfolioOf(fn) : null;
+  const id = createApproval({type:'access', node:d.node, ref:d.node,
+    title:'Access to ' + N[d.node].name, amount:null, days:0, note:d.reason.trim()});
+  const a = APPROVALS.find(x => x.id === id);
+  if(a){ a.reason = d.reason.trim(); a.forPerson = currentUser().person; a.owningFunction = fn; }
+  return id;
+}
+function grantFromApproval(a){
+  if(a.type !== 'access' || a.state !== 'approved' || !a.forPerson) return;
+  if(!hasGrant(a.node, a.forPerson))
+    GRANTS.push({node:a.node, person:a.forPerson, by:a.decidedBy, at:TODAY});
+}
+const myAccessRequests = () => APPROVALS.filter(a => a.type === 'access'
+  && a.forPerson === currentUser().person && a.tenant === activeTenant());
+const pendingAccessFor = id => APPROVALS.find(a => a.type === 'access' && a.node === id
+  && a.state === 'pending' && a.forPerson === currentUser().person);
+
+/* =============================================================================
+   Subscriptions.
+
+   Plans are defined by the super admin. A tenant does not become active by
+   clicking a button — an invoice is raised, the money arrives by bank
+   transfer, and somebody records that it did. That is slower than a card
+   payment and it is what most organisations of this size actually do.
+   ============================================================================= */
+
+const BANK = {name:'Desobra Ltd', bank:'Lloyds Bank plc', sortCode:'30-96-26',
+              account:'71428390', iban:'GB29 LOYD 3096 2671 4283 90', swift:'LOYDGB21012'};
+
+let PLANS = {
+  starter: {name:'Starter', price:450, currency:'GBP', period:'monthly', seats:25, active:true,
+    note:'One business function, the full delivery model, no integrations.',
+    features:['Up to 25 seats','1 business function','Goals, strategies and initiatives',
+              'Stage gates and RAID','Scorecards and reports','Email support']},
+  growth:  {name:'Growth', price:1250, currency:'GBP', period:'monthly', seats:100, active:true,
+    note:'Several functions, approvals and budgeting. Where most customers start.',
+    features:['Up to 100 seats','Unlimited business functions','Everything in Starter',
+              'Approvals with role-based levels','Budgeting, top-down and bottom-up',
+              'One finance or resource integration','Next business day support']},
+  enterprise:{name:'Enterprise', price:3400, currency:'GBP', period:'monthly', seats:500, active:true,
+    note:'Everything, with the integrations and the assurance a large organisation asks for.',
+    features:['Up to 500 seats','Everything in Growth','All integrations',
+              'Single sign-on and SCIM','Audit export','Named customer success contact',
+              'Four-hour response']},
+};
+const PLAN_ORDER = ['starter','growth','enterprise'];
+const SUB_STATE = {
+  trial:            {label:'Trial',            note:'Evaluating. Full access, ends on the date shown.'},
+  awaiting_payment: {label:'Awaiting payment', note:'Invoice raised. Activates when the transfer is recorded.'},
+  active:           {label:'Active',           note:'Paid and running.'},
+  overdue:          {label:'Overdue',          note:'Past the due date. Access continues for now.'},
+  suspended:        {label:'Suspended',        note:'Access withdrawn until payment is received.'},
+};
+
+let INVOICES = [];
+const nextInvoiceNo = () => 'INV-' + String(1041 + INVOICES.length);
+
+function validatePlan(d, existingKey){
+  const p = [];
+  if(!(d.name || '').trim()) p.push('name|Name the plan.');
+  else if(Object.entries(PLANS).some(([k, v]) => k !== existingKey
+    && v.name.toLowerCase() === d.name.trim().toLowerCase())) p.push('name|A plan with that name exists.');
+  if(!(+d.price >= 0)) p.push('price|Enter a price. Zero is allowed for an internal plan.');
+  if(!(+d.seats > 0)) p.push('seats|How many seats does it include?');
+  if(!d.period) p.push('period|Monthly or annual?');
+  return p;
+}
+function savePlan(key, d){
+  const k = key || d.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const isNew = !PLANS[k];
+  PLANS[k] = {name:d.name.trim(), price:+d.price, currency:d.currency || 'GBP',
+              period:d.period, seats:+d.seats, active:d.active !== false,
+              note:d.note || '', features:(d.features || '').split('\n').map(x => x.trim()).filter(Boolean)};
+  if(isNew && PLAN_ORDER.indexOf(k) < 0) PLAN_ORDER.push(k);
+  logAudit(isNew ? 'Plan created' : 'Plan changed', PLANS[k].name + ' at ' + money(PLANS[k].price / 1000)
+    .replace('£0.5m', '') + ' ' + PLANS[k].currency + ' ' + PLANS[k].period);
+  return k;
+}
+
+function raiseInvoice(tenantKey, planKey){
+  const t = TENANTS[tenantKey], plan = PLANS[planKey];
+  if(!t || !plan) return null;
+  const inv = {no:nextInvoiceNo(), tenant:tenantKey, plan:planKey, amount:plan.price,
+               currency:plan.currency, period:plan.period, issued:TODAY,
+               due:new Date(new Date(TODAY).getTime() + 30 * 86400000).toISOString().slice(0, 10),
+               reference:t.code + '-' + nextInvoiceNo().slice(4), state:'awaiting', paid:null, paidBy:null};
+  INVOICES.push(inv);
+  t.planKey = planKey;
+  t.plan = plan.name;
+  t.seats = plan.seats;
+  t.subscription = 'awaiting_payment';
+  logAudit('Invoice raised', inv.no + ' to ' + t.name + ' for ' + plan.name
+    + ', ' + plan.currency + ' ' + plan.price.toLocaleString('en-GB'));
+  return inv;
+}
+function recordPayment(invoiceNo, note){
+  const inv = INVOICES.find(i => i.no === invoiceNo);
+  if(!inv) return {ok:false, why:'No such invoice.'};
+  if(inv.state === 'paid') return {ok:false, why:'That invoice is already settled.'};
+  inv.state = 'paid';
+  inv.paid = TODAY;
+  inv.paidBy = currentUser().name;
+  inv.note = note || '';
+  const t = TENANTS[inv.tenant];
+  t.subscription = 'active';
+  t.active = true;
+  t.paidUntil = new Date(new Date(TODAY).getTime()
+    + (inv.period === 'annual' ? 365 : 30) * 86400000).toISOString().slice(0, 10);
+  logAudit('Payment recorded', inv.no + ' from ' + t.name + ' — tenant activated');
+  return {ok:true, invoice:inv};
+}
+const invoicesFor = t => INVOICES.filter(i => i.tenant === t);
+const awaitingPayment = () => INVOICES.filter(i => i.state === 'awaiting');
+const subscriptionOf = t => (TENANTS[t] || {}).subscription || 'trial';
+
+function seedBilling(){
+  INVOICES = [];
+  TENANTS.T1.planKey = 'enterprise'; TENANTS.T1.subscription = 'active'; TENANTS.T1.paidUntil = '2027-01-06';
+  INVOICES.push({no:'INV-1041', tenant:'T1', plan:'enterprise', amount:3400, currency:'GBP', period:'monthly',
+    issued:'2026-01-06', due:'2026-02-05', reference:'NWB-1041', state:'paid', paid:'2026-01-14',
+    paidBy:'Ines Duarte', note:'Annual prepayment, twelve months.'});
+  TENANTS.T2.planKey = 'growth'; TENANTS.T2.subscription = 'active'; TENANTS.T2.paidUntil = '2026-08-17';
+  INVOICES.push({no:'INV-1042', tenant:'T2', plan:'growth', amount:1250, currency:'GBP', period:'monthly',
+    issued:'2026-07-17', due:'2026-08-16', reference:'KES-1042', state:'paid', paid:'2026-07-21',
+    paidBy:'Ines Duarte', note:''});
+  TENANTS.T3.planKey = 'growth'; TENANTS.T3.subscription = 'awaiting_payment';
+  TENANTS.T3.active = false;
+  INVOICES.push({no:'INV-1043', tenant:'T3', plan:'growth', amount:1250, currency:'GBP', period:'monthly',
+    issued:'2026-07-04', due:'2026-08-03', reference:'HAL-1043', state:'awaiting', paid:null, paidBy:null});
+}
+
+/* =============================================================================
+   Templates.
+
+   Two kinds:
+
+     delivery  a way of working — the gates it has to pass and the milestones
+               it is expected to hit, positioned as a percentage of the
+               record's own dates rather than as fixed dates, so the same
+               template fits a six month project and a two year programme.
+
+     budget    a spending shape — how the money is expected to phase across
+               the life of the thing. A delivery project does not spend evenly;
+               it ramps.
+
+   Applying one writes ordinary records. Nothing is locked afterwards: the
+   gates, milestones and budget lines a template produces are the same objects
+   you would have typed by hand, and are edited the same way.
+
+   Anyone can turn their own record into a template. It arrives as a draft that
+   only they can see until a tenant administrator publishes it, because a
+   template library that anyone can add to stops being a library.
+   ============================================================================= */
+
+const TEMPLATE_KIND = {
+  delivery:{label:'Delivery', note:'Gates and milestones, positioned across the record\u2019s own dates'},
+  budget:  {label:'Budget',   note:'How spend is expected to phase over the life of the record'},
+};
+const TEMPLATE_STATE = {
+  draft:     {label:'Draft',     note:'Only you can see it. A tenant administrator has to publish it.'},
+  published: {label:'Published', note:'In the library for everyone in this tenant.'},
+  system:    {label:'Built in',  note:'Supplied with the platform. Copy it to make your own version.'},
+};
+
+let TEMPLATES = {};
+
+function seedTemplates(){
+  TEMPLATES = {};
+  const add = t => { TEMPLATES[t.id] = t; };
+
+  /* ---- delivery ---------------------------------------------------------- */
+  add({id:'tpl-waterfall', kind:'delivery', name:'Waterfall', scope:'system', tenant:null, state:'system',
+    note:'Sequential, with a decision point at the end of each phase. Suits work where the requirement is known and change is expensive.',
+    method:'waterfall', createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    gates:[['W0','Concept approved',0.02],['W1','Requirements signed off',0.18],
+           ['W2','Design signed off',0.36],['W3','Build complete',0.62],
+           ['W4','Test complete',0.82],['W5','Go live',0.94],['W6','Benefits realised',1.0]],
+    milestones:[['Requirements baselined',0.18],['Design baselined',0.36],['Build complete',0.62],
+                ['System test complete',0.78],['User acceptance complete',0.88],['In production',0.94]]});
+
+  add({id:'tpl-agile', kind:'delivery', name:'Agile', scope:'system', tenant:null, state:'system',
+    note:'Fixed cadence, variable scope. Fewer gates, and they fund the next increment rather than approving a specification.',
+    method:'agile', createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    gates:[['A0','Discovery complete',0.12],['A1','Alpha assessment',0.3],
+           ['A2','Private beta',0.55],['A3','Public beta',0.78],['A4','Live assessment',0.95]],
+    milestones:[['Discovery complete',0.12],['First increment in production',0.3],
+                ['Private beta with real users',0.55],['Public beta',0.78],
+                ['Live and iterating',0.92],['Retrospective and handover',1.0]],
+    cadence:{sprint:14, review:'fortnightly', showcase:'fortnightly'}});
+
+  add({id:'tpl-hybrid', kind:'delivery', name:'Hybrid', scope:'system', tenant:null, state:'system',
+    note:'Staged funding around an iterative build. The gates ask whether to keep paying; the increments decide what gets built.',
+    method:'hybrid', createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    gates:[['H0','Mandate',0.03],['H1','Business case approved',0.16],
+           ['H2','Architecture agreed',0.32],['H3','First increment accepted',0.5],
+           ['H4','Scale decision',0.7],['H5','Service transition',0.9],['H6','Benefits review',1.0]],
+    milestones:[['Business case approved',0.16],['Architecture agreed',0.32],
+                ['Increment one accepted',0.5],['Increment two accepted',0.66],
+                ['Scaled to all users',0.82],['Transitioned to run',0.92]],
+    cadence:{sprint:14, review:'monthly', showcase:'fortnightly'}});
+
+  /* ---- budget ------------------------------------------------------------ */
+  add({id:'tpl-b12-ramp', kind:'budget', name:'12 months, delivery ramp', scope:'system', tenant:null, state:'system',
+    note:'Slow start while the team forms, heaviest through build, tapering into transition. The usual shape for delivery work.',
+    months:12, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[4, 6, 8, 10, 11, 12, 12, 11, 9, 7, 6, 4]});
+
+  add({id:'tpl-b12-even', kind:'budget', name:'12 months, even', scope:'system', tenant:null, state:'system',
+    note:'A twelfth a month. Right for a licence or a standing team, wrong for delivery.',
+    months:12, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]});
+
+  add({id:'tpl-b6', kind:'budget', name:'6 months, delivery ramp', scope:'system', tenant:null, state:'system',
+    note:'The same shape compressed. Suits a single increment or a short remediation.',
+    months:6, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[10, 16, 22, 22, 18, 12]});
+
+  add({id:'tpl-b3-disc', kind:'budget', name:'3 months, discovery', scope:'system', tenant:null, state:'system',
+    note:'Front-loaded — a discovery spends most of its money on people in the first weeks.',
+    months:3, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[40, 35, 25]});
+
+  add({id:'tpl-blicence', kind:'budget', name:'Licence, annual in advance', scope:'system', tenant:null, state:'system',
+    note:'The whole term paid at the start. Nothing after month one.',
+    months:12, createdBy:'Anthropic', createdAt:'2026-01-06', usedBy:0,
+    profile:[100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]});
+
+  /* one already published by a tenant, so the library is not all built-in */
+  add({id:'tpl-nwb-reg', kind:'delivery', name:'Regulatory delivery', scope:'tenant', tenant:'T1', state:'published',
+    note:'What Compliance expects on anything with a regulatory deadline: evidence gates before build, not after.',
+    method:'waterfall', createdBy:'Daniel Boateng', createdAt:'2026-04-11', usedBy:2,
+    gates:[['R0','Obligation confirmed',0.05],['R1','Control design agreed',0.2],
+           ['R2','Evidence approach agreed',0.34],['R3','Build complete',0.6],
+           ['R4','Independent assurance',0.8],['R5','Regulator submission',0.95]],
+    milestones:[['Obligation mapped',0.05],['Controls designed',0.2],['Evidence approach agreed',0.34],
+                ['Shadow running',0.62],['Assurance sign-off',0.8],['Submitted',0.95]]});
+}
+
+/* what a given person may pick from */
+function templatesFor(kind){
+  return Object.values(TEMPLATES).filter(t =>
+    (!kind || t.kind === kind) &&
+    (t.scope === 'system'
+      || (t.tenant === activeTenant() && (t.state === 'published' || t.createdBy === currentUser().name))));
+}
+const templateDrafts = () => Object.values(TEMPLATES)
+  .filter(t => t.state === 'draft' && t.tenant === activeTenant());
+
+/* ---- applying ------------------------------------------------------------ */
+const atFraction = (e, f) => {
+  const start = e.bStart || e.fStart, end = e.bEnd || e.fEnd;
+  if(!start || !end) return null;
+  const span = days(start, end);
+  return new Date(new Date(start).getTime() + span * f * 86400000).toISOString().slice(0, 10);
+};
+
+function applyDeliveryTemplate(id, tplId, opts){
+  const e = N[id], t = TEMPLATES[tplId];
+  if(!e || !t || t.kind !== 'delivery') return {ok:false, why:'No such delivery template.'};
+  /* Gates and milestones belong to things that are delivered. A goal is an
+     outcome someone is chasing, not a piece of work with a build phase. */
+  if(!isDelivery(e.type))
+    return {ok:false, why:'A delivery template belongs on a programme, project, licence or people record — not on a ' + LEVEL[e.type].toLowerCase() + '.'};
+  if(!e.bStart || !e.bEnd) return {ok:false, why:'Set the baseline dates first — a template positions itself against them.'};
+  opts = opts || {};
+  const replace = opts.replace !== false;
+  let gatesAdded = 0, msAdded = 0, removed = 0;
+
+  if(replace){
+    removed = GATES.filter(g => g.node === id).length;
+    GATES = GATES.filter(g => g.node !== id);
+  }
+  (t.gates || []).forEach(([code, name, f], i) => {
+    const at = atFraction(e, f);
+    GATES.push({id:id + '-' + code, node:id, code, name, seq:i, planned:at, actual:null,
+                state:'planned', chair:e.lead || null, outcome:'', conditions:''});
+    gatesAdded++;
+  });
+  if(replace) e.ms = [];
+  (t.milestones || []).forEach(([name, f]) => {
+    e.ms.push([name, atFraction(e, f), null]);
+    msAdded++;
+  });
+  e.method = t.method || t.name;
+  e.templateId = tplId;
+  t.usedBy = (t.usedBy || 0) + 1;
+  logAudit('Delivery template applied', t.name + ' to ' + e.name
+    + ' — ' + gatesAdded + ' gates, ' + msAdded + ' milestones');
+  return {ok:true, gates:gatesAdded, milestones:msAdded, removed};
+}
+
+function applyBudgetTemplate(id, tplId, opts){
+  const e = N[id], t = TEMPLATES[tplId];
+  if(!e || !t || t.kind !== 'budget') return {ok:false, why:'No such budget template.'};
+  opts = opts || {};
+  const total = opts.total != null ? +opts.total : (ownEnvelope(id) + (initiativeCost(id) || 0));
+  if(!(total > 0)) return {ok:false, why:'This record has no budget to phase. Enter one first.'};
+  const weights = t.profile || [];
+  const sum = weights.reduce((a, b) => a + b, 0) || 1;
+  const removed = BUDGET.filter(b => b.node === id && b.kind === 'forecast').length;
+  BUDGET = BUDGET.filter(b => !(b.node === id && b.kind === 'forecast'));
+  let added = 0, placed = 0;
+  weights.forEach((w, i) => {
+    if(i >= PERIODS.length) return;
+    const amount = Math.round(total * (w / sum));
+    if(!amount) return;
+    BUDGET.push({node:id, period:PERIODS[i], kind:'forecast', amount});
+    added++; placed += amount;
+  });
+  e.budgetTemplateId = tplId;
+  logAudit('Budget template applied', t.name + ' to ' + e.name + ' — ' + money(placed) + ' phased');
+  return {ok:true, lines:added, placed, removed,
+    truncated:weights.length > PERIODS.length ? weights.length - PERIODS.length : 0};
+}
+
+/* ---- making one from a record -------------------------------------------- */
+function validateTemplateFrom(d){
+  const p = [];
+  if(!d.node || !N[d.node]) p.push('node|Choose the record to copy.');
+  if(!(d.name || '').trim()) p.push('name|Name the template.');
+  else if(Object.values(TEMPLATES).some(t => t.name.toLowerCase() === d.name.trim().toLowerCase()
+    && (t.scope === 'system' || t.tenant === activeTenant())))
+    p.push('name|A template with that name is already in your library.');
+  if((d.note || '').trim().length < 15)
+    p.push('note|Say when someone should reach for this one. That is the whole value of a library.');
+  if(!TEMPLATE_KIND[d.kind]) p.push('kind|Delivery or budget?');
+  if(d.kind === 'delivery'){
+    const e = N[d.node] || {};
+    if(!ownGates(d.node).length && !(e.ms || []).length)
+      p.push('node|That record has no gates and no milestones, so there is nothing to copy.');
+  }
+  if(d.kind === 'budget'){
+    if(!lines(d.node, 'forecast').length) p.push('node|That record has no forecast to copy.');
+  }
+  return p;
+}
+
+function templateFromRecord(d){
+  const e = N[d.node];
+  const id = 'tpl-' + d.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32)
+    + '-' + Object.keys(TEMPLATES).length;
+  const base = {id, kind:d.kind, name:d.name.trim(), note:d.note.trim(),
+                scope:'tenant', tenant:activeTenant(), state:'draft',
+                createdBy:currentUser().name, createdAt:TODAY, usedBy:0, fromRecord:d.node};
+  if(d.kind === 'delivery'){
+    const span = days(e.bStart, e.bEnd) || 1;
+    const frac = when => when ? Math.max(0, Math.min(1, days(e.bStart, when) / span)) : 0;
+    base.method = e.method || 'custom';
+    base.gates = ownGates(d.node).map((g, i) => [g.code, g.name, Math.round(frac(g.planned) * 100) / 100]);
+    base.milestones = (e.ms || []).filter(m => m[1]).map(m => [m[0], Math.round(frac(m[1]) * 100) / 100]);
+  } else {
+    const ls = lines(d.node, 'forecast');
+    const byPeriod = PERIODS.map(p => ls.filter(x => x.period === p).reduce((a, b) => a + b.amount, 0));
+    const last = byPeriod.reduce((acc, v, i) => v > 0 ? i : acc, 0);
+    base.months = last + 1;
+    base.profile = byPeriod.slice(0, last + 1);
+  }
+  TEMPLATES[id] = base;
+  logAudit('Template drafted', base.name + ' from ' + e.name + ' — awaiting publication');
+  return id;
+}
+
+function publishTemplate(id){
+  const t = TEMPLATES[id];
+  if(!t) return {ok:false, why:'No such template.'};
+  if(t.state === 'system') return {ok:false, why:'That one is built in.'};
+  if(!can('tenant.settings')) return {ok:false, why:'Only a tenant administrator can publish to the library.'};
+  t.state = t.state === 'published' ? 'draft' : 'published';
+  logAudit(t.state === 'published' ? 'Template published' : 'Template withdrawn',
+    t.name + ' — ' + (t.state === 'published' ? 'now visible to everyone in the tenant' : 'back to draft'));
+  return {ok:true, state:t.state};
+}
+function deleteTemplate(id){
+  const t = TEMPLATES[id];
+  if(!t || t.state === 'system') return false;
+  delete TEMPLATES[id];
+  logAudit('Template removed', t.name);
+  return true;
+}
+
+/* ---- import and export --------------------------------------------------- */
+function exportTemplate(id){
+  const t = TEMPLATES[id];
+  if(!t) return null;
+  const {usedBy, fromRecord, ...rest} = t;
+  return JSON.stringify(Object.assign({}, rest, {exported:TODAY, from:'Meridian'}), null, 2);
+}
+function importTemplate(text){
+  let raw;
+  try { raw = JSON.parse(text); }
+  catch(e){ return {ok:false, why:'That is not valid JSON.'}; }
+  if(!raw || !TEMPLATE_KIND[raw.kind]) return {ok:false, why:'No recognisable template kind in that file.'};
+  if(!(raw.name || '').trim()) return {ok:false, why:'The template has no name.'};
+  if(raw.kind === 'delivery' && !Array.isArray(raw.gates) && !Array.isArray(raw.milestones))
+    return {ok:false, why:'A delivery template needs gates or milestones.'};
+  if(raw.kind === 'budget' && !Array.isArray(raw.profile))
+    return {ok:false, why:'A budget template needs a profile.'};
+  if(raw.kind === 'budget' && raw.profile.some(x => isNaN(+x) || +x < 0))
+    return {ok:false, why:'The profile has to be a list of numbers, none negative.'};
+  let name = raw.name.trim(), n = 1;
+  while(Object.values(TEMPLATES).some(t => t.name.toLowerCase() === name.toLowerCase()))
+    name = raw.name.trim() + ' (' + (++n) + ')';
+  const id = 'tpl-imported-' + Object.keys(TEMPLATES).length;
+  TEMPLATES[id] = Object.assign({}, raw, {id, name, scope:'tenant', tenant:activeTenant(),
+    state:'draft', createdBy:currentUser().name, createdAt:TODAY, usedBy:0});
+  logAudit('Template imported', name + ' — arrived as a draft');
+  return {ok:true, id, name, renamed:name !== raw.name.trim()};
+}
+
+/* =============================================================================
    Creation. Everything the UI can add goes through here, so the rules live in
    one place and the same validation runs whatever screen you are on.
    ============================================================================= */
@@ -2198,6 +2726,8 @@ function createPortfolio(d){
 }
 
 seedConnectors();
+seedBilling();
+seedTemplates();
 seedGates();
 seedComments();
 seedBudget();
@@ -2213,6 +2743,14 @@ if(typeof module !== 'undefined') module.exports = {
   overdueMs, scorecard, portfolioScorecard, band, prevDim, DIMS, WEIGHTS,
   ISSUES, ACTIONS, DECISIONS, CHANGES, raidFor, changesFor, isOverdue, applyUpdate,
   matches, nodesOfType, toCSV, inScope, RAID_OK,
+  TEMPLATES, TEMPLATE_KIND, TEMPLATE_STATE, seedTemplates, templatesFor, templateDrafts,
+  applyDeliveryTemplate, applyBudgetTemplate, validateTemplateFrom, templateFromRecord,
+  publishTemplate, deleteTemplate, exportTemplate, importTemplate, atFraction,
+  AUTH, DEMO_PASSWORD, signIn, signOut, isSignedIn, findAccount,
+  GRANTS, hasGrant, accessTo, canRead, crossesMyFunction, crossFunctionWork, outsideMyFunction,
+  validateAccessRequest, requestAccess, grantFromApproval, myAccessRequests, pendingAccessFor,
+  BANK, PLANS, PLAN_ORDER, SUB_STATE, INVOICES, validatePlan, savePlan, raiseInvoice,
+  recordPayment, invoicesFor, awaitingPayment, subscriptionOf, seedBilling, nextInvoiceNo,
   INDUSTRIES, ORG_SIZES, companyOf, companyComplete, validateCompany, saveCompany,
   matchesFunction, myFunction, businessFunctions, validateFunction, createFunction, goalsOfFunction, functionOf,
   setupSteps, setupProgress, INTEGRATIONS, CONNECTORS, seedConnectors, connector,

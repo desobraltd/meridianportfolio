@@ -83,7 +83,11 @@ const STARTUP = /\ntry \{\n  var missing = selfCheck\(\);[\s\S]*$/;
 function loadApp(returnExpr){
   const store = stubGlobals(global);
   const body = appBody().replace(STARTUP, '\n');
-  const fn = new Function(body + '\nreturn {' + returnExpr + '};');
+  /* Always expose the session plumbing, whatever the suite asked for, so the
+     harness can sign in. Repeated keys in an object literal are legal — the
+     last wins — so this is safe even when a suite lists them itself. */
+  const always = 'S, SESSION, AUTH, signIn, signOut, isSignedIn';
+  const fn = new Function(body + '\nreturn {' + returnExpr + ', ' + always + '};');
   const api = fn();
   api.__dom = store;
   return api;
@@ -104,6 +108,17 @@ function loadWhole(mutate){
   let err = null;
   try { vm.runInContext(src, ctx, {filename:'index.html'}); } catch(e){ err = e; }
   return {err, html:(store['#view'] && store['#view'].innerHTML) || '', ctx};
+}
+
+/* The app now starts signed out. Most suites want to be past that, so this
+   signs in and resets the per-session state a suite would otherwise inherit. */
+function signInAs(api, email){
+  const r = api.signIn(email || 'ines.duarte@meridian.example', 'meridian');
+  if(!r.ok) throw new Error('harness could not sign in as ' + email + ': ' + r.why);
+  api.S.rec = null; api.S.pf = null; api.S.sel = [];
+  api.S.fnDefaultFor = null;
+  api.S.si = {email:'', pass:'', byeName:null};
+  return r;
 }
 
 function loadModel(){
@@ -146,4 +161,4 @@ function suite(title){
   return out;
 }
 
-module.exports = {loadApp, loadWhole, loadModel, suite, stubNode, appSource, appBody, ROOT, APP, MODEL};
+module.exports = {loadApp, loadWhole, loadModel, signInAs, suite, stubNode, appSource, appBody, ROOT, APP, MODEL};
