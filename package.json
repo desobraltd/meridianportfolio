@@ -1,0 +1,16 @@
+{
+  "name": "meridianportfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Strategy-led portfolio management prototype. Single self-contained page.",
+  "scripts": {
+    "build": "python3 src/build.py",
+    "test": "node tests/run.js",
+    "verify": "python3 src/build.py && node tests/run.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/desobraltd/meridianportfolio.git" },
+  "homepage": "https://desobraltd.github.io/meridianportfolio/",
+  "bugs": { "url": "https://github.com/desobraltd/meridianportfolio/issues" }
+}

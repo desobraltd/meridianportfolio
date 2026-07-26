@@ -1,0 +1,63 @@
+name: Tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Suites and build check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # index.html is generated from src/. If someone edits it directly their
+      # change is lost on the next build, so fail loudly rather than quietly
+      # shipping something that is about to be overwritten.
+      - name: Rebuild and check index.html is current
+        run: |
+          python3 src/build.py
+          if ! git diff --quiet -- index.html; then
+            echo "::error::index.html is out of date with src/. Run 'python3 src/build.py' and commit the result."
+            git diff --stat -- index.html
+            exit 1
+          fi
+
+      - name: Packaging invariants
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          html = open('index.html').read()
+          ext = len(re.findall(r'<script[^>]*src=', html))
+          inline = re.findall(r'<script(?![^>]*src=)[^>]*>', html)
+          problems = []
+          if ext: problems.append(f'{ext} external script tags — the file must stand alone')
+          if len(inline) != 1: problems.append(f'{len(inline)} inline script blocks — must be exactly 1')
+          if problems:
+              for p in problems: print('::error::' + p)
+              sys.exit(1)
+          print(f'index.html {len(html):,} bytes, 1 self-contained script block')
+          PY
+
+      - name: Run the suites
+        run: node tests/run.js
+
+      # A reviewer can download this from the workflow run and open it locally,
+      # which is the quickest way to look at a change before it is merged.
+      - name: Upload the built page
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: meridian-${{ github.sha }}
+          path: index.html
+          retention-days: 14
